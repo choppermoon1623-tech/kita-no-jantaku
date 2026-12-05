@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>北の雀卓 — 四人打ち麻雀</title>
 <style>
 :root{
@@ -12,7 +12,9 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#0c0907;overflow:hidden;font-family:"Yu Gothic UI","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;color:var(--ink);user-select:none}
+#wrap{position:fixed;inset:0;overflow:hidden}
 #stage{position:absolute;left:0;top:0;width:1320px;height:1000px;transform-origin:0 0}
+html,body{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 img{-webkit-user-drag:none;user-drag:none}
 
 /* ===== 卓 ===== */
@@ -68,10 +70,12 @@ img{-webkit-user-drag:none;user-drag:none}
 @keyframes shout{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}15%{transform:translate(-50%,-50%) scale(1.15);opacity:1}30%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0}}
 
 /* ===== 自分の手 ===== */
-#hand{position:absolute;left:24px;top:902px;height:90px;width:1290px}
-.ht{position:absolute;top:8px;width:60px;height:81px;transition:transform .08s}
+#hand{position:absolute;left:24px;top:902px}
+#mymelds{position:absolute;left:0;top:0;width:0;height:0;pointer-events:none}
+.ht{position:absolute;top:0;transition:transform .08s}
 .ht.ok{cursor:pointer}
-.ht.ok:hover,.ht.sel{transform:translateY(-12px)}
+.ht.sel{transform:translateY(-20%)}
+@media (hover:hover){.ht.ok:hover{transform:translateY(-15%)}}
 .ht.no img{filter:brightness(.55)}
 .ht.rc{outline:3px solid #ffd257;outline-offset:-3px;border-radius:9px}
 .mt{position:absolute}
@@ -119,13 +123,15 @@ img{-webkit-user-drag:none;user-drag:none}
 #log div{border-bottom:1px dotted rgba(217,180,106,.15)}
 
 /* ===== ダイアログ ===== */
-#modal{position:absolute;left:10px;top:10px;width:900px;height:900px;display:none;align-items:center;justify-content:center;z-index:100;background:rgba(10,5,3,.55);border-radius:14px}
+#modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:100;background:rgba(10,5,3,.55)}
 #modal.show{display:flex}
-.card{min-width:560px;max-width:860px;padding:24px 30px;border-radius:14px;background:linear-gradient(#2a1b10,#140d08);border:2px solid var(--gold2);box-shadow:0 20px 60px rgba(0,0,0,.8);text-align:center}
-.card h2{margin:0 0 6px;font-size:40px;letter-spacing:.2em;color:#fff;text-shadow:0 0 10px #c0272d;font-family:"Yu Mincho","Hiragino Mincho ProN",serif}
+.card{width:min(860px,95vw);max-height:96vh;overflow:auto;padding:clamp(12px,3vw,24px) clamp(10px,3vw,30px);border-radius:14px;background:linear-gradient(#2a1b10,#140d08);border:2px solid var(--gold2);box-shadow:0 20px 60px rgba(0,0,0,.8);text-align:center}
+.card h2{margin:0 0 6px;font-size:clamp(26px,6vw,40px);letter-spacing:.2em;color:#fff;text-shadow:0 0 10px #c0272d;font-family:"Yu Mincho","Hiragino Mincho ProN",serif}
 .card .who{font-size:20px;color:var(--gold);margin-bottom:12px}
 .wh{display:flex;justify-content:center;align-items:flex-end;gap:2px;margin:10px 0}
-.wh img{width:42px;height:57px}
+.wh{flex-wrap:wrap}
+.wh img{width:min(42px,calc((95vw - 80px)/17));height:auto}
+.wh .gap{width:min(14px,2vw)}
 .wh .gap{width:14px}
 .yk{display:inline-grid;grid-template-columns:auto auto;gap:4px 40px;text-align:left;font-size:20px;margin:8px 0}
 .yk .h{text-align:right;font-variant-numeric:tabular-nums}
@@ -144,16 +150,18 @@ img{-webkit-user-drag:none;user-drag:none}
 .tenpai .r{display:flex;align-items:center;gap:10px;font-size:17px}
 .tenpai .r img{width:28px;height:38px}
 .tenpai .nm{width:110px}
-.rank{font-size:22px;display:grid;grid-template-columns:60px 1fr 140px;gap:6px 14px;text-align:left;margin:16px auto;width:440px}
+.rank{font-size:22px;display:grid;grid-template-columns:60px 1fr 140px;gap:6px 14px;text-align:left;margin:16px auto;width:min(440px,88vw)}
+@media (max-width:640px){.yk{font-size:16px;gap:2px 24px}.tot{font-size:22px}.delta{gap:4px}.delta div{font-size:12px;padding:6px 2px}.delta b{font-size:15px}.tenpai .r{font-size:14px;flex-wrap:wrap;gap:4px}.tenpai .nm{width:80px}.tenpai .r img{width:20px;height:27px}.rank{font-size:18px;grid-template-columns:50px 1fr 100px}.opt button{font-size:16px;padding:8px 14px}.go{font-size:19px;padding:10px 30px}.card .who{font-size:16px}}
 
-#yakuModal{position:absolute;left:10px;top:10px;width:900px;height:900px;display:none;align-items:center;justify-content:center;z-index:150;background:rgba(10,5,3,.6);border-radius:14px}
+#yakuModal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;z-index:250;background:rgba(10,5,3,.6)}
 #yakuModal.show{display:flex}
-.ycard{width:870px;max-height:880px;padding:16px 20px;border-radius:14px;background:linear-gradient(#2a1b10,#140d08);border:2px solid var(--gold2);box-shadow:0 20px 60px rgba(0,0,0,.8)}
+.ycard{width:min(870px,96vw);max-height:94vh;overflow:auto;padding:16px 20px;border-radius:14px;background:linear-gradient(#2a1b10,#140d08);border:2px solid var(--gold2);box-shadow:0 20px 60px rgba(0,0,0,.8)}
 .yhead{display:flex;align-items:center;gap:14px;margin-bottom:8px}
 .yhead h2{margin:0;font-size:28px;letter-spacing:.2em;color:#fff;font-family:"Yu Mincho","Hiragino Mincho ProN",serif}
 .yhead span{flex:1;font-size:14px;color:#bda57a}
 .yhead .pb{height:38px;padding:0 18px}
 .ycols{columns:2;column-gap:18px}
+@media (max-width:720px){.ycols{columns:1}.yhead{flex-wrap:wrap}.yhead span{order:3;flex-basis:100%}}
 .ycols section{break-inside:avoid;margin-bottom:8px}
 .ycols h3{margin:0 0 2px;font-size:16px;color:var(--gold);border-bottom:1px solid rgba(217,180,106,.35);padding-bottom:2px}
 .ycols table{width:100%;border-collapse:collapse;font-size:13.5px}
@@ -163,10 +171,46 @@ img{-webkit-user-drag:none;user-drag:none}
 .ycols .hn span{color:#7a6848;margin:0 2px}
 .ycols .ds{color:#d8c8a6}
 .ycols .note p{margin:2px 0;font-size:13px;line-height:1.55;color:#d8c8a6}
+
+/* ===== スマホ用（縦持ち・横持ち） ===== */
+#ui{position:fixed;inset:0;pointer-events:none;z-index:20}
+#ui>*{pointer-events:auto}
+#mini,#mhint{display:none}
+body.compact #panel{display:none}
+body.compact #mini{display:flex}
+body.compact #mhint{display:block}
+#mini{position:fixed;align-items:center;gap:6px 10px;flex-wrap:wrap;padding:6px 10px;background:linear-gradient(#22170f,#120c08);border:1px solid #5b4426;border-radius:10px;font-size:13px;color:#d8c8a6}
+#mini .mr{font-weight:700;font-size:16px;color:#fff;white-space:nowrap}
+#mini .md{display:flex;gap:2px;align-items:center;white-space:nowrap}
+#mini .md img{width:20px;height:27px}
+#mini .mb{margin-left:auto;font:inherit;font-weight:700;font-size:15px;padding:8px 14px;border-radius:8px;color:#fff;cursor:pointer;background:linear-gradient(#4a3420,#2a1c10);border:1px solid #8a6a38}
+#mhint{position:fixed;font-size:14px;line-height:1.45;color:var(--ink);text-shadow:0 1px 2px #000;pointer-events:none}
+#mhint img{width:20px;height:27px;vertical-align:middle}
+body.compact #acts{position:fixed;flex-wrap:wrap;justify-content:flex-end;gap:8px;right:auto;top:auto}
+body.compact #acts:not(:empty){background:rgba(12,8,5,.88);padding:8px;border-radius:16px;box-shadow:0 4px 18px rgba(0,0,0,.6);z-index:40}
+body.compact .ab{font-size:16px;height:44px;min-width:70px;padding:0 12px;border-radius:22px;letter-spacing:.05em;gap:3px}
+body.compact .ab img{width:20px;height:27px}
+#pinfo{display:none;position:fixed;flex-direction:column;gap:8px;overflow:hidden}
+body.compact #pinfo{display:flex}
+#pinfo.hide{display:none!important}
+#pinfo .box{padding:2px 10px}
+#pinfo .sr{padding:5px 4px;font-size:15px}
+#pinfo .sr .pt2{font-size:16px}
+#pinfo .btns{grid-template-columns:repeat(3,1fr);padding:0;gap:6px}
+#pinfo .pb{height:42px;font-size:14px}
+#menu{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(5,3,2,.72);z-index:200}
+#menu.show{display:flex}
+.mcard{width:min(520px,94vw);max-height:94vh;overflow:auto;padding:12px;border-radius:14px;background:linear-gradient(#2a1b10,#140d08);border:2px solid var(--gold2);display:flex;flex-direction:column;gap:10px}
+.mcard h2{margin:0;font-size:20px;color:var(--gold);letter-spacing:.2em;display:flex;justify-content:space-between;align-items:center}
+.mcard .btns{padding:0}
+.mcard #mlog{font-size:13px;color:#d8c8a6;line-height:1.5;max-height:150px;overflow:auto;padding:6px 8px}
+.felts{display:flex;gap:10px;align-items:center;padding:10px 14px;font-size:15px;color:#d8c8a6}
+.felts .sw{width:32px;height:32px;border-radius:50%;cursor:pointer;border:2px solid rgba(255,255,255,.35);padding:0}
+.felts .sw.on{border-color:#ffd257;box-shadow:0 0 0 2px #ffd257}
 </style>
 </head>
 <body>
-<div id="stage">
+<div id="wrap"><div id="stage">
   <div id="table">
     <svg id="lines" viewBox="0 0 900 900"><g stroke="rgba(0,0,0,.35)" stroke-width="2" fill="none">
       <path d="M90 90 L340 340 M810 90 L560 340 M90 810 L340 560 M810 810 L560 560"/>
@@ -178,6 +222,7 @@ img{-webkit-user-drag:none;user-drag:none}
     <div id="shouts" class="layer"></div>
   </div>
   <div id="hand"></div>
+  <div id="mymelds"></div>
   <div id="acts"></div>
   <div id="panel">
     <div class="box" id="title"><h1>北の雀卓</h1><small id="mode">東風戦</small></div>
@@ -187,18 +232,26 @@ img{-webkit-user-drag:none;user-drag:none}
       <div id="dora"></div>
     </div>
     <div class="box" id="scores"></div>
-    <div class="box btns">
-      <button class="pb" id="bTsumogiri">ツモ切り<small>卓を右クリックでも</small></button>
-      <button class="pb" id="bNaki">鳴き：あり<small>なしで自動スキップ</small></button>
-      <button class="pb" id="bHint">ヒント：表示<small>切った後の待ち</small></button>
-      <button class="pb" id="bSpeed">CPU：ふつう<small>打牌の速さ</small></button>
-      <button class="pb" id="bSound">効果音：あり<small>牌の音・発声</small></button>
-      <button class="pb" id="bYaku">役一覧<small>翻数と条件</small></button>
-    </div>
+    <div class="box btns" data-toggles="desk"></div>
+    <div class="box felts" data-felts></div>
     <div class="box" id="hint"></div>
     <div class="box" id="log"></div>
-    <button class="pb" id="bNew" style="height:40px">はじめからやり直す</button>
+    <button class="pb" data-act="new" style="height:40px">はじめからやり直す</button>
   </div>
+</div>
+</div>
+<div id="ui">
+  <div id="mini"><span class="mr" id="mRound">東1局</span><span id="mRest"></span><span class="md">ドラ<span id="mDora"></span></span><button class="mb" data-act="menu">☰ メニュー</button></div>
+  <div id="mhint"></div>
+  <div id="pinfo"><div class="box" id="pscores"></div><div class="btns" data-toggles="mini"></div></div>
+  <div id="menu"><div class="mcard">
+    <h2>メニュー<button class="pb" data-act="close" style="height:36px;padding:0 16px;font-size:15px">閉じる</button></h2>
+    <div class="box" id="mscores" style="padding:4px 10px"></div>
+    <div class="btns" data-toggles="menu"></div>
+    <div class="box felts" data-felts></div>
+    <div class="box" id="mlog"></div>
+    <button class="pb" data-act="new" style="height:42px">はじめからやり直す</button>
+  </div></div>
   <div id="modal"></div>
   <div id="yakuModal"></div>
 </div>
@@ -216,7 +269,27 @@ const ROUND_NAMES = ['東','南','西'];
 const KANJI = ['一','二','三','四'];
 
 // ---------- 設定 ----------
-const OPT = {naki:true, hint:true, fast:false, length:1, sound:true};
+const OPT = Object.assign({naki:true, hint:true, fast:false, length:1, sound:true, felt:'wine'},
+  (()=>{ try{ return JSON.parse(localStorage.getItem('kitaJantakuOpt')||'{}'); }catch(e){ return {}; } })());
+function saveOpt(){ try{ localStorage.setItem('kitaJantakuOpt', JSON.stringify(OPT)); }catch(e){} }
+const FELTS = {
+  wine:  ['臙脂', '#8a2633','#5a1620','#3e0d15'],
+  green: ['深緑', '#2f7550','#1d4f36','#0f2f20'],
+  navy:  ['紺',   '#2d4f80','#1b3358','#0e1c33'],
+  sumi:  ['墨',   '#4f4f57','#313137','#1b1b1f'],
+  purple:['江戸紫','#62407e','#3f2756','#251634'],
+  brown: ['胡桃', '#7c5a3a','#553c25','#352412'],
+};
+function setFelt(name){
+  if(!FELTS[name]) name='wine';
+  OPT.felt=name; saveOpt();
+  const f=FELTS[name], r=document.documentElement.style;
+  r.setProperty('--felt1',f[1]); r.setProperty('--felt2',f[2]); r.setProperty('--felt3',f[3]);
+  document.querySelectorAll('[data-felts]').forEach(el=>{
+    el.innerHTML = '<span>卓の色</span>' + Object.entries(FELTS).map(([k,v])=>
+      `<button class="sw ${k===name?'on':''}" data-felt="${k}" title="${v[0]}" aria-label="${v[0]}" style="background:radial-gradient(circle at 40% 35%,${v[1]},${v[3]})"></button>`).join('');
+  });
+}
 const NAMES = ['あなた','キタキツネ','シマエナガ','エゾリス'];
 const AUTO = /auto/.test(location.search);   // テスト用：自分の席もCPUが打つ
 const isHuman = s => s===0 && !AUTO;
@@ -768,11 +841,14 @@ function applyCall(s, from, tile, c){
 function waitHuman(kind, opt){
   return new Promise(resolve => { pending = {kind, opt, resolve}; riichiMode=false; render(); });
 }
-function answer(a){ if(!pending) return; const p=pending; pending=null; riichiMode=false; p.resolve(a); render(); }
+function answer(a){ if(!pending) return; const p=pending; pending=null; riichiMode=false; selId=null; p.resolve(a); render(); }
 
+let selId = null;
+const TOUCH = matchMedia('(hover: none)').matches;
 function onHandClick(id){
   if(!pending || pending.kind!=='self') return;
   const o = pending.opt;
+  if(TOUCH && selId!==id){ selId=id; renderHand(); renderHint(id); sfx('click'); return; }
   if(G.riichi[0] && id!==G.drawn[0]) return;
   if(riichiMode){ if(!o.riichi.includes(id>>2)) return; answer({type:'discard', id, riichi:true}); return; }
   if(o.forbidden.has(id>>2)) return;
@@ -924,8 +1000,10 @@ function showStart(){
     <div class="opt" id="oLen"><button data-v="1" class="${OPT.length===1?'on':''}">東風戦</button><button data-v="2" class="${OPT.length===2?'on':''}">半荘戦</button></div>
     <div class="lbl">CPU の打つ速さ</div>
     <div class="opt" id="oSp"><button data-v="0" class="${!OPT.fast?'on':''}">ふつう</button><button data-v="1" class="${OPT.fast?'on':''}">はやい</button></div>
+    <div class="felts" data-felts style="justify-content:center"></div>
     <button class="go" id="start">対局開始</button></div>`;
   const m=$('modal'); m.innerHTML=html; m.classList.add('show');
+  setFelt(OPT.felt);
   m.querySelectorAll('#oLen button').forEach(b=>b.onclick=()=>{OPT.length=+b.dataset.v; showStart();});
   m.querySelectorAll('#oSp button').forEach(b=>b.onclick=()=>{OPT.fast=b.dataset.v==='1'; updateButtons(); showStart();});
   $('start').onclick=()=>{ audioCtx(); sfx('click'); m.classList.remove('show'); newGame(OPT.length); };
@@ -1061,31 +1139,32 @@ function renderHand(){
     return !o.forbidden.has(id>>2);
   };
   let h='', x=0;
+  const W=LAY.HW, H=Math.round(W/0.743);
+  if(selId!=null && !hand.includes(selId)) selId=null;
   const put = id => {
     const ok=okFor(id);
-    const cls = `ht ${ok?'ok':''} ${o && !ok ? 'no':''} ${riichiMode&&ok?'rc':''}`;
-    h+=`<div class="${cls}" data-id="${id}" style="left:${x}px">${img(id)}</div>`;
-    x+=60;
+    const cls = `ht ${ok?'ok':''} ${o && !ok ? 'no':''} ${riichiMode&&ok?'rc':''} ${selId===id&&ok?'sel':''}`;
+    h+=`<div class="${cls}" data-id="${id}" style="left:${x}px;width:${W}px;height:${H}px">${img(id)}</div>`;
+    x+=W;
   };
   base.forEach(put);
-  if(drawn!=null){ x+=18; put(drawn); }
+  if(drawn!=null){ x+=Math.round(W*0.3); put(drawn); }
   // 鳴いた牌
-  h += meldsHtml(0, 1286, 33, 42);
+  $('mymelds').innerHTML = meldsHtml(0, LAY.meldRight, LAY.meldTop, LAY.meldW);
   const el=$('hand'); el.innerHTML=h;
   el.querySelectorAll('.ht').forEach(t=>{
     const id=+t.dataset.id;
     t.onclick=()=>onHandClick(id);
-    t.onmouseenter=()=>renderHint(id);
-    t.onmouseleave=()=>renderHint();
+    if(!TOUCH){ t.onmouseenter=()=>renderHint(id); t.onmouseleave=()=>renderHint(); }
   });
 }
 
 function renderHint(hoverId){
-  const el=$('hint');
+  const el={ set innerHTML(v){ $('hint').innerHTML=v; $('mhint').innerHTML=v; } };
   if(!OPT.hint){ el.innerHTML='<span style="color:#8a7a5c">ヒントは非表示です</span>'; return; }
   const h=G.hands[0], mc=G.melds[0].length;
   const tiles = (hoverId!=null && pending && pending.kind==='self') ? h.filter(id=>id!==hoverId) : (h.length%3===1 ? h : null);
-  if(!tiles){ el.innerHTML = `<span style="color:#bda57a">牌にマウスを乗せると、それを切ったときの形が出ます</span>`; return; }
+  if(!tiles){ el.innerHTML = `<span style="color:#bda57a">${TOUCH?'牌を1回タップで選ぶと、切ったときの形が出ます（もう1回で捨てる）':'牌にマウスを乗せると、それを切ったときの形が出ます'}</span>`; return; }
   const c=counts(tiles); const sh=shanten(c, mc);
   const head = hoverId!=null ? `<b>${kindName(hoverId>>2)}</b> を切ると：` : '今の手：';
   if(sh===0){
@@ -1103,8 +1182,11 @@ function renderPanel(){
   $('pKyo').textContent = `供託 ${G.kyotaku}本`;
   $('dora').innerHTML = G.doraInd.map(id=>`<img src="tiles/${tileFile(id)}.svg">`).join('') +
     Array(5-G.doraInd.length).fill('<img src="tiles/back.svg">').join('');
+  $('mRound').textContent = `${ROUND_NAMES[roundWind()]}${G.round%4+1}局 ${G.honba}本場`;
+  $('mRest').textContent = `残り${G.live.length}${G.kyotaku?'・供託'+G.kyotaku:''}`;
+  $('mDora').innerHTML = G.doraInd.map(id=>`<img src="tiles/${tileFile(id)}.svg">`).join('');
   const d=dealerSeat();
-  $('scores').innerHTML=[0,1,2,3].map(s=>`<div class="sr ${s===0?'me':''}"><span class="wind ${s===d?'oya':''}">${WINDS[seatWind(s)]}</span>
+  $('pscores').innerHTML = $('scores').innerHTML = [0,1,2,3].map(s=>`<div class="sr ${s===0?'me':''}"><span class="wind ${s===d?'oya':''}">${WINDS[seatWind(s)]}</span>
     <span class="nm">${NAMES[s]}${G.riichi[s]?'<span class="tag">リーチ</span>':''}</span><span class="pt2">${G.scores[s].toLocaleString()}</span></div>`).join('');
 }
 function renderLog(){ $('log').innerHTML = G.log.slice().reverse().map(t=>`<div>${t}</div>`).join(''); }
@@ -1118,30 +1200,105 @@ function shout(s, text){
 }
 
 function updateButtons(){
-  $('bNaki').innerHTML = `鳴き：${OPT.naki?'あり':'なし'}<small>なしで自動スキップ</small>`; $('bNaki').classList.toggle('on',!OPT.naki);
-  $('bHint').innerHTML = `ヒント：${OPT.hint?'表示':'非表示'}<small>切った後の待ち</small>`;
-  $('bSound').innerHTML = `効果音：${OPT.sound?'あり':'なし'}<small>牌の音・発声</small>`; $('bSound').classList.toggle('on',!OPT.sound);
-  $('bSpeed').innerHTML = `CPU：${OPT.fast?'はやい':'ふつう'}<small>打牌の速さ</small>`; $('bSpeed').classList.toggle('on',OPT.fast);
+  const T = [
+    ['naki', `鳴き：${OPT.naki?'あり':'なし'}`, 'なしで自動スキップ', !OPT.naki],
+    ['hint', `ヒント：${OPT.hint?'表示':'非表示'}`, '切った後の待ち', false],
+    ['speed', `CPU：${OPT.fast?'はやい':'ふつう'}`, '打牌の速さ', OPT.fast],
+    ['sound', `効果音：${OPT.sound?'あり':'なし'}`, '牌の音・発声', !OPT.sound],
+    ['yaku', '役一覧', '翻数と条件', false],
+  ];
+  document.querySelectorAll('[data-toggles]').forEach(el=>{
+    const list = el.dataset.toggles==='desk' ? [['tsumogiri','ツモ切り','卓を右クリックでも',false], ...T]
+      : el.dataset.toggles==='mini' ? [['tsumogiri','ツモ切り','',false], T[0], T[4]] : T;
+    el.innerHTML = list.map(([a,t,sub,on])=>`<button class="pb ${on?'on':''}" data-act="${a}">${t}<small>${sub}</small></button>`).join('');
+  });
+  saveOpt();
 }
 function tsumogiri(){
   if(pending && pending.kind==='self' && G.drawn[0]!=null && !riichiMode && !pending.opt.forbidden.has(G.drawn[0]>>2)) answer({type:'discard', id:G.drawn[0]});
   else if(pending && pending.kind==='call') answer({type:'skip'});
 }
-$('bTsumogiri').onclick=tsumogiri;
-$('bSound').onclick=()=>{OPT.sound=!OPT.sound; updateButtons(); sfx('click');};
-$('bYaku').onclick=showYaku;
-$('bNaki').onclick=()=>{OPT.naki=!OPT.naki; updateButtons();};
-$('bHint').onclick=()=>{OPT.hint=!OPT.hint; updateButtons(); if(G&&G.hands) renderHint();};
-$('bSpeed').onclick=()=>{OPT.fast=!OPT.fast; updateButtons();};
-$('bNew').onclick=()=>{ if(confirm('今の対局をやめて、はじめからやり直しますか？')){ handToken++; pending=null; G=null; showStart(); } };
+document.addEventListener('click', e=>{
+  const f = e.target.closest('[data-felt]');
+  if(f){ setFelt(f.dataset.felt); sfx('click'); return; }
+  const b = e.target.closest('[data-act]'); if(!b) return;
+  const a = b.dataset.act;
+  if(a==='tsumogiri') tsumogiri();
+  else if(a==='sound'){ OPT.sound=!OPT.sound; updateButtons(); sfx('click'); }
+  else if(a==='yaku') showYaku();
+  else if(a==='naki'){ OPT.naki=!OPT.naki; updateButtons(); }
+  else if(a==='hint'){ OPT.hint=!OPT.hint; updateButtons(); if(G&&G.hands) renderHint(); }
+  else if(a==='speed'){ OPT.fast=!OPT.fast; updateButtons(); }
+  else if(a==='menu'){ renderMenu(); $('menu').classList.add('show'); }
+  else if(a==='close'){ $('menu').classList.remove('show'); }
+  else if(a==='new'){ if(confirm('今の対局をやめて、はじめからやり直しますか？')){ $('menu').classList.remove('show'); handToken++; pending=null; G=null; showStart(); } }
+});
+$('menu').addEventListener('click', e=>{ if(e.target.id==='menu') $('menu').classList.remove('show'); });
+function renderMenu(){
+  $('mscores').innerHTML = G && G.hands ? $('scores').innerHTML : '<div style="padding:8px;color:#bda57a">対局前です</div>';
+  $('mlog').innerHTML = G ? G.log.slice(-12).reverse().map(t=>`<div>${t}</div>`).join('') : '';
+}
 $('table').addEventListener('contextmenu',e=>{ e.preventDefault(); tsumogiri(); });
 document.addEventListener('keydown',e=>{ if(e.key===' '||e.key==='Enter'){ const b=$('next'); if(b){b.click(); e.preventDefault();} } });
 
 // 画面に合わせて拡大縮小
+function placeInfo(top, bottom, left, right){
+  const el=$('pinfo'); const h=bottom-top;
+  el.classList.toggle('hide', h<120);
+  el.removeAttribute('style');
+  Object.assign(el.style, {top:top+'px', left, right, maxHeight:h+'px', maxWidth:'560px'});
+}
+let LAY = {mode:'desk', HW:60, meldW:42, meldRight:1310, meldTop:935};
 function fit(){
-  const s=Math.min(innerWidth/1320, innerHeight/1000);
-  const st=$('stage'); st.style.transform=`scale(${s})`;
-  st.style.left=((innerWidth-1320*s)/2)+'px'; st.style.top=((innerHeight-1000*s)/2)+'px';
+  const vw=innerWidth, vh=innerHeight;
+  const compact = vw < vh || Math.min(vw, vh) < 600;
+  document.body.classList.toggle('compact', compact);
+  const st=$('stage'), hand=$('hand'), acts=$('acts'), mini=$('mini'), mh=$('mhint'), ui=$('ui');
+  const put = (el, css) => { el.removeAttribute('style'); Object.assign(el.style, css); };
+  let s, W, H;
+  if(!compact){
+    // パソコン：これまでの横長レイアウト
+    W=1320; H=1000; s=Math.min(vw/W, vh/H);
+    LAY = {mode:'desk', HW:60, meldW:42, meldRight:1310, meldTop:935};
+    put(hand, {left:'24px', top:'902px'});
+    if(acts.parentNode!==st) st.appendChild(acts);
+    put(acts, {});
+    put(st, {width:W+'px', height:H+'px', transform:`scale(${s})`, left:((vw-W*s)/2)+'px', top:((vh-H*s)/2)+'px'});
+  } else if(vw < vh){
+    // スマホ縦持ち：上に局の表示、真ん中に卓、下に操作と手牌
+    W=920; s=vw/W; H=vh/s;
+    const top = 58/s, HW = 58, handH = HW/0.743;
+    const handY = H - handH - 10/s;
+    const meldW = 44, meldTop = handY - meldW/0.743 - 22;
+    LAY = {mode:'port', HW, meldW, meldRight:W-10, meldTop};
+    put(hand, {left:'10px', top:handY+'px'});
+    put(st, {width:W+'px', height:H+'px', transform:`scale(${s})`, left:'0px', top:'0px'});
+    put($('table'), {top:top+'px'});
+    put(mini, {left:'6px', right:'6px', top:'6px'});
+    put(mh, {left:'10px', right:'10px', top:((top+910)*s+4)+'px'});
+    if(acts.parentNode!==ui) ui.appendChild(acts);
+    const ab = (H-meldTop)*s+10;
+    put(acts, {left:'8px', right:'8px', bottom:ab+'px', justifyContent:'center'});
+    placeInfo((top+910)*s+52, vh-ab-58, '8px', '8px');
+  } else {
+    // スマホ横持ち：左に卓、右に局の表示と操作、下いっぱいに手牌
+    H=1000; s=vh/H; W=vw/s;
+    const HW = Math.min(150, (W-130)/15.4), handH = HW/0.743;
+    const handY = H - handH - 6;
+    const meldW = Math.min(HW*0.7, 80), meldTop = handY - meldW/0.743 - 10;
+    LAY = {mode:'land', HW, meldW, meldRight:W-10, meldTop};
+    put(hand, {left:'110px', top:handY+'px'});
+    put(st, {width:W+'px', height:H+'px', transform:`scale(${s})`, left:'0px', top:'0px'});
+    const rx = 925*s;
+    put(mini, {left:rx+'px', right:'6px', top:'6px'});
+    put(mh, {left:(rx+4)+'px', right:'8px', top:'92px'});
+    if(acts.parentNode!==ui) ui.appendChild(acts);
+    const ab = (H-meldTop)*s+8;
+    put(acts, {left:rx+'px', right:'8px', bottom:ab+'px'});
+    placeInfo(140, vh-ab-56, rx+'px', '8px');
+  }
+  if(!compact) put($('table'), {});
+  if(G && G.hands) render();
 }
 addEventListener('resize',fit); fit();
 
@@ -1149,7 +1306,7 @@ addEventListener('resize',fit); fit();
 (async()=>{
   const files=[...Array(34).keys()].map(kindFile).concat(['0m','0p','0s','back']);
   await Promise.all(files.map(f=>{ const i=new Image(); i.src=`tiles/${f}.svg`; return i.decode().catch(()=>{}); }));
-  updateButtons();
+  updateButtons(); setFelt(OPT.felt);
   if(AUTO){ addEventListener('error',e=>STATS.errors.push(String(e.message))); addEventListener('unhandledrejection',e=>STATS.errors.push(String(e.reason&&e.reason.stack||e.reason))); newGame(2); }
   else showStart();
 })();
