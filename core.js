@@ -366,39 +366,111 @@ function danger(k, opp, visibleAllC) {
   return d;
 }
 
+// 危険度（改良版）：両面・辺張・嵌張・単騎／シャンポンを、筋・壁（4枚見え）で減らして見積もる
+function danger2(k, opp, visAll) {
+  if (opp.safe.has(k)) return 0;
+  if (k >= 27) { const v = visAll[k]; return v >= 3 ? 0.1 : v === 2 ? 1.2 : v === 1 ? 3 : 4; }
+  const n = k % 9;
+  const kabe = kk => visAll[kk] >= 4;
+  let d = 0;
+  if (n >= 3 && !opp.safe.has(k - 3) && !kabe(k - 1) && !kabe(k - 2)) d += 4.5;
+  if (n <= 5 && !opp.safe.has(k + 3) && !kabe(k + 1) && !kabe(k + 2)) d += 4.5;
+  if (n === 2 && !kabe(k - 1) && !kabe(k - 2)) d += 1.5;
+  if (n === 6 && !kabe(k + 1) && !kabe(k + 2)) d += 1.5;
+  if (n >= 1 && n <= 7 && !kabe(k - 1) && !kabe(k + 1)) d += 1.5;
+  const left = 4 - visAll[k];
+  d += left >= 3 ? 2 : left === 2 ? 1.2 : left === 1 ? 0.5 : 0;
+  return d;
+}
+
+// 聴牌したときの待ちの残り枚数（自分の手 c は和了牌を待つ枚数）
+function waitsLeft(c, meldCount, visibleC) {
+  let n = 0;
+  for (const k of waits(c, meldCount)) n += Math.max(0, 4 - (visibleC[k] || 0) - c[k]);
+  return n;
+}
+// 1向聴の形の良さ：有効牌を引いた後に、一番広い聴牌の待ち枚数を足し合わせる
+function tenpaiQuality(c, meldCount, visibleC) {
+  let q = 0;
+  for (let t = 0; t < 34; t++) {
+    const r = 4 - (visibleC[t] || 0) - c[t];
+    if (r <= 0) continue;
+    c[t]++;
+    if (shanten(c, meldCount) === 0) {
+      let best = 0;
+      for (let d = 0; d < 34; d++) {
+        if (!c[d]) continue;
+        c[d]--;
+        if (shanten(c, meldCount) === 0) best = Math.max(best, waitsLeft(c, meldCount, visibleC));
+        c[d]++;
+      }
+      q += r * best;
+    }
+    c[t]--;
+  }
+  return q;
+}
+
 /*
- view = { hand, meldCount, visibleC（自分の手を除く）, visibleAllC（自分の手を含む）, forbidden:Set, threats:[{safe:Set}], doraKinds:[k] , yakuhai:Set}
- 返り値：{ id, sh }
+ view = { hand, meldCount, melds(ids の配列), visibleC（自分の手を除く）, visibleAllC（自分の手を含む）, forbidden:Set,
+          threats:[{safe:Set, w}], doraKinds:[k], yakuhai:Set, level:'easy'|'normal'|'hard' }
+ 返り値：{ id, sh, k, cands, minSh }
 */
+function handValue(view) {
+  const all = view.hand.concat(view.melds || []);
+  const c = counts(all);
+  let v = 0;
+  for (const k of view.doraKinds) v += c[k];
+  for (const id of all) if (isRed(id)) v++;
+  if (view.yakuhai) for (const k of view.yakuhai) { if (c[k] >= 3) v += 1; else if (c[k] === 2) v += 0.4; }
+  return v;
+}
 function aiDiscard(view) {
+  const level = view.level || 'normal';
   const cands = discardCandidates(view.hand, view.meldCount, view.visibleC, view.forbidden);
-  if (!cands.length) return { id: view.hand[view.hand.length - 1], sh: 8 };
+  if (!cands.length) return { id: view.hand[view.hand.length - 1], sh: 8, cands: [], minSh: 8 };
   const minSh = Math.min(...cands.map(x => x.sh));
-  const W = !view.threats.length ? 0 : minSh >= 2 ? 50 : minSh === 1 ? 12 : 3;
   const hc = counts(view.hand);
+  const value = handValue(view);
+  let W = 0;
+  if (view.threats.length && level !== 'easy') {
+    if (level === 'hard') W = minSh >= 2 ? 60 : minSh === 1 ? (value >= 3 ? 8 : 18) : (value >= 3 ? 0.6 : 2.5);
+    else W = minSh >= 2 ? 50 : minSh === 1 ? 12 : 3;
+  }
   let best = null, bestScore = -Infinity;
   for (const x of cands) {
     let s = -x.sh * 100 + x.uk;
+    if (level === 'hard' && x.sh === 1 && x.sh === minSh) {
+      const c = hc.slice(); c[x.k]--;
+      s += tenpaiQuality(c, view.meldCount, view.visibleC) / 8;
+    }
+    if (level === 'hard' && x.sh === 0) {
+      const c = hc.slice(); c[x.k]--;
+      s += waitsLeft(c, view.meldCount, view.visibleC) * 1.5;
+    }
     if (isYaochu(x.k)) s += 1.5;
     if (x.k >= 27 && hc[x.k] === 1 && !(view.yakuhai && view.yakuhai.has(x.k))) s += 1.5;
-    if (view.doraKinds.includes(x.k)) s -= 4;
+    if (view.doraKinds.includes(x.k)) s -= level === 'hard' ? 6 : 4;
+    if (level !== 'easy' && view.yakuhai && view.yakuhai.has(x.k) && hc[x.k] === 2) s -= 6;
     if (W) {
       let d = 0;
-      for (const opp of view.threats) d = Math.max(d, danger(x.k, opp, view.visibleAllC));
+      for (const opp of view.threats) d += danger2(x.k, opp, view.visibleAllC) * (opp.w || 1);
       s -= d * W;
     }
+    if (level === 'easy') s += Math.random() * 70;
     if (s > bestScore) { bestScore = s; best = x; }
   }
-  // 赤5は同じ種類の普通の牌から先に切る
+  // イージーは、まだ遠い手のときにときどき適当な牌を切る
+  if (level === 'easy' && minSh >= 2 && Math.random() < 0.2) best = cands[Math.floor(Math.random() * cands.length)];
   const sameKind = view.hand.filter(id => (id >> 2) === best.k);
   const id = sameKind.find(i => !isRed(i)) ?? sameKind[0];
-  return { id, sh: best.sh, k: best.k, cands, minSh };
+  return { id, sh: best.sh, k: best.k, cands, minSh, value };
 }
 
 const api = {
   SUITS, HONOR, RED_IDS, kindOf, isRed, isYaochu, suitOf, tileFile, kindFile, kindName, counts, sortIds, doraOf,
   normalShanten, chiitoiShanten, kokushiShanten, shanten, shantenIds, waits, decompose,
-  scoreWin, payment, basePoints, limitName, discardCandidates, danger, aiDiscard,
+  scoreWin, payment, basePoints, limitName, discardCandidates, danger, danger2, waitsLeft, tenpaiQuality, handValue, aiDiscard,
 };
 if (typeof module !== 'undefined' && module.exports) module.exports = api;
 else root.MJ = api;

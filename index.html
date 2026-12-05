@@ -27,7 +27,7 @@ img{-webkit-user-drag:none;user-drag:none}
 .layer{position:absolute;left:0;top:0;width:900px;height:900px;transform-origin:450px 450px;pointer-events:none}
 .abs{position:absolute}
 .t{display:block;width:100%;height:100%}
-.pt{position:absolute;width:38px;height:51px}
+.pt{position:absolute;width:48px;height:65px}
 .pt.tg img{filter:brightness(.86) saturate(.9)}
 .pt.last::after{content:"";position:absolute;left:50%;top:-11px;width:0;height:0;margin-left:-6px;border:6px solid transparent;border-top:9px solid #ffd257;filter:drop-shadow(0 1px 1px #000);animation:bob 1s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-3px)}}
@@ -35,9 +35,9 @@ img{-webkit-user-drag:none;user-drag:none}
 @keyframes drop{from{transform:translateY(-14px);opacity:.3}}
 .side{position:absolute}
 .side img{position:absolute;transform:rotate(-90deg)}
-.stick{position:absolute;left:400px;top:566px;width:100px;height:9px;border-radius:5px;background:linear-gradient(#fff,#ddd);box-shadow:0 1px 2px #000}
+.stick{position:absolute;left:400px;top:561px;width:100px;height:8px;border-radius:5px;background:linear-gradient(#fff,#ddd);box-shadow:0 1px 2px #000}
 .stick::after{content:"";position:absolute;left:46px;top:1.5px;width:6px;height:6px;border-radius:50%;background:#c0272d}
-.stand{position:absolute;width:26px;height:40px;border-radius:4px 4px 3px 3px;
+.stand{position:absolute;width:30px;height:44px;border-radius:4px 4px 3px 3px;
   background:linear-gradient(#fbf6ea 0,#e8dcc2 24px,#b06a32 24px,#8a4c1e 100%);box-shadow:0 3px 3px rgba(0,0,0,.55),inset 0 1px 0 #fff}
 .stack{position:absolute;width:26px;border-radius:3px;box-shadow:0 2px 2px rgba(0,0,0,.5)}
 .stack.s2{height:40px;background:linear-gradient(#b8733a 0 26px,#f1e6cf 26px 31px,#9a5a28 31px 34px,#f1e6cf 34px 40px)}
@@ -194,7 +194,11 @@ body.compact .ab img{width:20px;height:27px}
 body.compact #pinfo{display:flex}
 #pinfo.hide{display:none!important}
 #pinfo .box{padding:2px 10px}
-#pinfo .sr{padding:5px 4px;font-size:15px}
+#pinfo .sr{padding:3px 4px;font-size:14px}
+#pinfo .wind{width:24px;height:24px;font-size:15px}
+#panel .btns{grid-template-columns:repeat(3,1fr);gap:6px;padding:10px}
+#panel .pb{height:44px;font-size:14px;padding:0 2px}
+#panel .pb small{font-size:10px}
 #pinfo .sr .pt2{font-size:16px}
 #pinfo .btns{grid-template-columns:repeat(3,1fr);padding:0;gap:6px}
 #pinfo .pb{height:42px;font-size:14px}
@@ -269,9 +273,10 @@ const ROUND_NAMES = ['東','南','西'];
 const KANJI = ['一','二','三','四'];
 
 // ---------- 設定 ----------
-const OPT = Object.assign({naki:true, hint:true, fast:false, length:1, sound:true, felt:'wine'},
+const OPT = Object.assign({naki:true, hint:true, fast:false, length:1, sound:true, felt:'wine', level:'normal'},
   (()=>{ try{ return JSON.parse(localStorage.getItem('kitaJantakuOpt')||'{}'); }catch(e){ return {}; } })());
 function saveOpt(){ try{ localStorage.setItem('kitaJantakuOpt', JSON.stringify(OPT)); }catch(e){} }
+const LEVELS = {easy:'イージー', normal:'ふつう', hard:'ハード'};
 const FELTS = {
   wine:  ['臙脂', '#8a2633','#5a1620','#3e0d15'],
   green: ['深緑', '#2f7550','#1d4f36','#0f2f20'],
@@ -293,7 +298,10 @@ function setFelt(name){
 const NAMES = ['あなた','キタキツネ','シマエナガ','エゾリス'];
 const AUTO = /auto/.test(location.search);   // テスト用：自分の席もCPUが打つ
 const isHuman = s => s===0 && !AUTO;
-const STATS = {hands:0, wins:0, tsumo:0, ron:0, exhaust:0, abort:0, games:0, yaku:{}, errors:[]};
+// テスト用：?levels=hard,normal,easy,normal で席ごとの強さを変える
+const AUTO_LEVELS = (new URLSearchParams(location.search).get('levels')||'').split(',').filter(Boolean);
+const lvOf = s => AUTO_LEVELS.length===4 ? AUTO_LEVELS[s] : OPT.level;
+const STATS = {seat:[0,1,2,3].map(()=>({win:0,dealin:0,riichi:0,pts:0,rank:0})), hands:0, wins:0, tsumo:0, ron:0, exhaust:0, abort:0, games:0, yaku:{}, errors:[]};
 
 
 // ---------- 効果音（Web Audio で合成。音声ファイルは使わない） ----------
@@ -668,7 +676,16 @@ async function selfDecision(s, ctx){
   if(o.riichi.length && dec.minSh===0){
     // 立直できる捨て方の中で一番待ちが広いもの
     const best = dec.cands.filter(x=>x.sh===0 && o.riichi.includes(x.k)).sort((a,b)=>b.uk-a.uk)[0];
-    if(best && best.uk>0){
+    let doRiichi = best && best.uk>0;
+    if(doRiichi && lvOf(s)==='hard'){
+      // ハード：役があって待ちが悪いときは黙って待つ。立直者がいて待ちが悪いときも押さない
+      const rest = G.hands[s].slice(); rest.splice(rest.findIndex(id=>(id>>2)===best.k),1);
+      const w = waits(counts(rest), G.melds[s].length);
+      const hasYaku = w.some(k=>scoreWin({...winContext(s, k*4+3, false), concealed:rest.concat(k*4+3), riichi:false, doubleRiichi:false, ippatsu:false}));
+      if(best.uk<=2 && hasYaku) doRiichi=false;
+    }
+    if(lvOf(s)==='easy' && Math.random()<0.3) doRiichi=false;
+    if(doRiichi){
       const ids = G.hands[s].filter(id=>(id>>2)===best.k);
       return {type:'discard', id: ids.find(i=>!isRed(i)) ?? ids[0], riichi:true};
     }
@@ -680,9 +697,13 @@ function aiView(s, forbidden){
   const vis = visibleCounts();
   const visAll = vis.slice(); for(const id of G.hands[s]) visAll[id>>2]++;
   const threats = [];
-  for(let o=0;o<4;o++) if(o!==s && G.riichi[o]) threats.push({safe:G.safe[o]});
-  return {hand:G.hands[s], meldCount:G.melds[s].length, visibleC:vis, visibleAllC:visAll, forbidden,
-          threats, doraKinds:G.doraInd.map(id=>doraOf(id>>2)), yakuhai:yakuhaiSet(s)};
+  for(let o=0;o<4;o++){
+    if(o===s) continue;
+    if(G.riichi[o]) threats.push({safe:G.safe[o], w:1});
+    else if(lvOf(s)==='hard' && G.melds[o].length>=3) threats.push({safe:G.safe[o], w:0.6});
+  }
+  return {hand:G.hands[s], meldCount:G.melds[s].length, melds:[].concat(...G.melds[s].map(m=>m.tiles)), visibleC:vis, visibleAllC:visAll, forbidden,
+          threats, doraKinds:G.doraInd.map(id=>doraOf(id>>2)), yakuhai:yakuhaiSet(s), level:lvOf(s)};
 }
 
 async function doSelfKan(s, act){
@@ -803,16 +824,34 @@ function aiCall(c, tile, from){
   const hasYakuhai = G.melds[s].some(m=>m.type!=='chi' && yh.has(m.tiles[0]>>2)) ||
                      [...yh].some(y=>counts(h)[y]>=3);
   const tanyaoOK = allTiles.concat(tile).filter(id=>isYaochu(id>>2)).length<=1;
+  const lvl = lvOf(s);
   if(c.pon && yh.has(k)){
     const a = afterShanten(c.pon);
     if(a<=before) return {type:'pon', ids:c.pon, calledK:k};
   }
-  const routeOK = hasYakuhai || (tanyaoOK && !isYaochu(k));
+  if(lvl==='easy'){
+    // イージー：役を考えずにときどきポンする（役なしで和了れなくなることもある）
+    if(c.pon && Math.random()<0.3 && afterShanten(c.pon)<=before) return {type:'pon', ids:c.pon, calledK:k};
+    return null;
+  }
+  const riichiOn = G.riichi.some((r,o)=>r && o!==s);
+  // 混一色に向かう手（ハード）：1色＋字牌がほとんど
+  let honitsuSuit = -1;
+  if(lvl==='hard'){
+    const tl = allTiles.concat(tile);
+    for(let su=0; su<3; su++){
+      const off = tl.filter(id=>{ const kk=id>>2; return kk<27 && Math.floor(kk/9)!==su; }).length;
+      if(off<=2 && tl.filter(id=>(id>>2)>=27).length>=2) honitsuSuit = su;
+    }
+  }
+  const honitsuOK = honitsuSuit>=0 && (k>=27 || Math.floor(k/9)===honitsuSuit);
+  const routeOK = hasYakuhai || (tanyaoOK && !isYaochu(k)) || honitsuOK;
   if(!routeOK) return null;
-  if(isMenzen(s) && before>2) return null;
+  if(isMenzen(s) && before>(lvl==='hard' && (honitsuOK||tanyaoOK) ? 3 : 2)) return null;
+  if(riichiOn && before>=2) return null;
   if(c.pon){ const a=afterShanten(c.pon); if(a<before) return {type:'pon', ids:c.pon, calledK:k}; }
   for(const ch of c.chi){
-    if(!hasYakuhai && (isYaochu(ch.t>>0) || isYaochu(ch.t+2))) continue;
+    if(!hasYakuhai && !honitsuOK && (isYaochu(ch.t>>0) || isYaochu(ch.t+2))) continue;
     const a=afterShanten(ch.ids); if(a<before) return {type:'chi', ids:ch.ids, t:ch.t, calledK:k};
   }
   return null;
@@ -905,7 +944,7 @@ async function settle(res){
           tenhou:G.firstGo&&s===d&&G.disc[s].length===0, chiihou:G.firstGo&&s!==d&&G.disc[s].length===0})
       : winContext(s, res.winId, false, {houtei:G.live.length===0&&!res.chankan, chankan:!!res.chankan});
     const r = scoreWin(ctx);
-    STATS.wins++; STATS[tsumo?'tsumo':'ron']++; for(const y of r.yaku) STATS.yaku[y.name]=(STATS.yaku[y.name]||0)+1;
+    STATS.wins++; STATS[tsumo?'tsumo':'ron']++; STATS.seat[s].win++; if(!tsumo) STATS.seat[res.from].dealin++; for(const y of r.yaku) STATS.yaku[y.name]=(STATS.yaku[y.name]||0)+1;
     shout(s, tsumo?'ツモ':'ロン');
     log(`${NAMES[s]}：${tsumo?'ツモ':'ロン'}${tsumo?'':'（放銃 '+NAMES[res.from]+'）'}`);
     const isD = s===d, pay = payment(r.base, isD, tsumo);
@@ -982,7 +1021,7 @@ function showModal(html){
 }
 
 function showFinal(){
-  if(AUTO){ STATS.games++; if(STATS.games<(+new URLSearchParams(location.search).get('games')||20)) setTimeout(()=>newGame(2),0); else document.title='DONE'; return; }
+  if(AUTO){ const ord=[0,1,2,3].sort((a,b)=>G.scores[b]-G.scores[a]); ord.forEach((p,i)=>{STATS.seat[p].rank+=i+1; STATS.seat[p].pts+=G.scores[p];}); STATS.games++; if(STATS.games<(+new URLSearchParams(location.search).get('games')||20)) setTimeout(()=>newGame(2),0); else document.title='DONE'; return; }
   // 供託はトップへ
   const order=[0,1,2,3].sort((a,b)=>G.scores[b]-G.scores[a] || ((a-G.startSeat+4)%4)-((b-G.startSeat+4)%4));
   G.scores[order[0]] += G.kyotaku*1000; G.kyotaku=0;
@@ -998,6 +1037,8 @@ function showStart(){
   const html=`<div class="card"><h2>北の雀卓</h2><div class="who">四人打ちリーチ麻雀（赤ドラ3枚・喰いタンあり）</div>
     <div class="lbl">対局の長さ</div>
     <div class="opt" id="oLen"><button data-v="1" class="${OPT.length===1?'on':''}">東風戦</button><button data-v="2" class="${OPT.length===2?'on':''}">半荘戦</button></div>
+    <div class="lbl">CPU の強さ</div>
+    <div class="opt" id="oLv">${Object.entries(LEVELS).map(([k,v])=>`<button data-v="${k}" class="${OPT.level===k?'on':''}">${v}</button>`).join('')}</div>
     <div class="lbl">CPU の打つ速さ</div>
     <div class="opt" id="oSp"><button data-v="0" class="${!OPT.fast?'on':''}">ふつう</button><button data-v="1" class="${OPT.fast?'on':''}">はやい</button></div>
     <div class="felts" data-felts style="justify-content:center"></div>
@@ -1005,12 +1046,14 @@ function showStart(){
   const m=$('modal'); m.innerHTML=html; m.classList.add('show');
   setFelt(OPT.felt);
   m.querySelectorAll('#oLen button').forEach(b=>b.onclick=()=>{OPT.length=+b.dataset.v; showStart();});
+  m.querySelectorAll('#oLv button').forEach(b=>b.onclick=()=>{OPT.level=b.dataset.v; updateButtons(); showStart();});
   m.querySelectorAll('#oSp button').forEach(b=>b.onclick=()=>{OPT.fast=b.dataset.v==='1'; updateButtons(); showStart();});
   $('start').onclick=()=>{ audioCtx(); sfx('click'); m.classList.remove('show'); newGame(OPT.length); };
 }
 
 // ---------- 描画 ----------
-const TW=38, TH=51, ROWSTEP=45;
+const TW=48, TH=65, ROWSTEP=57;
+const STEP=0.915;   // 牌画像の左右の透明な余白ぶん重ねて並べる
 function render(){
   if(!G || !G.hands) return;
   for(let s=0;s<4;s++) renderSeat(s);
@@ -1023,20 +1066,20 @@ function renderSeat(s){
   // 捨て牌
   const disc = G.disc[s].filter(d=>!d.called);
   let riichiShown=false, x=0, row=0, col=0;
-  const ox=450-3*TW, oy=580;
+  const ox=340, oy=570;
   const all = G.disc[s];
   disc.forEach((d)=>{
     const idx = all.indexOf(d);
     let side = false;
     if(G.riichiIdx[s]>=0 && !riichiShown && idx>=G.riichiIdx[s]){ side=true; riichiShown=true; }
-    if(col>=6 && row<2){ row++; col=0; x=0; }
+    if((col>=6 && row<2) || (col>=9 && row===2)){ row++; col=0; x=0; }
     const isLast = G.last && G.last.seat===s && G.last.idx===idx;
     const cls = `pt ${d.tsumogiri?'tg':''} ${isLast?'last':''} ${G.newDisc===d.id?'new':''}`;
     const y = oy + row*ROWSTEP;
     if(side) h+=`<div class="${cls} side" style="left:${ox+x}px;top:${y+TH-TW}px;width:${TH}px;height:${TW}px;z-index:${row}">
                  <img src="tiles/${tileFile(d.id)}.svg" style="width:${TW}px;height:${TH}px;left:${(TH-TW)/2}px;top:${(TW-TH)/2}px"></div>`;
     else h+=`<div class="${cls}" style="left:${ox+x}px;top:${y}px;z-index:${row}">${img(d.id)}</div>`;
-    x += side ? TH : TW; col++;
+    x += (side ? TH : TW)*STEP; col++;
   });
   // 立直棒
   if(G.riichi[s]) h+=`<div class="stick"></div>`;
@@ -1049,13 +1092,13 @@ function renderSeat(s){
     const base = hand.filter(id=>id!==drawn);
     let hx = 150;
     if(G.reveal[s]){
-      for(const id of sortIds(base)){ h+=`<div class="abs" style="left:${hx}px;top:838px;width:28px;height:38px">${img(id)}</div>`; hx+=28; }
-      if(drawn!=null){ hx+=8; h+=`<div class="abs" style="left:${hx}px;top:838px;width:28px;height:38px">${img(drawn)}</div>`; }
+      for(const id of sortIds(base)){ h+=`<div class="abs" style="left:${hx}px;top:843px;width:34px;height:46px">${img(id)}</div>`; hx+=32; }
+      if(drawn!=null){ hx+=8; h+=`<div class="abs" style="left:${hx}px;top:843px;width:34px;height:46px">${img(drawn)}</div>`; }
     } else {
-      for(let i=0;i<base.length;i++){ h+=`<div class="stand" style="left:${hx}px;top:842px"></div>`; hx+=27; }
-      if(drawn!=null){ hx+=8; h+=`<div class="stand" style="left:${hx}px;top:842px"></div>`; }
+      for(let i=0;i<base.length;i++){ h+=`<div class="stand" style="left:${hx}px;top:846px"></div>`; hx+=31; }
+      if(drawn!=null){ hx+=8; h+=`<div class="stand" style="left:${hx}px;top:846px"></div>`; }
     }
-    h += meldsHtml(s, 884, 838, 32);
+    h += meldsHtml(s, 886, 842, 36);
   }
   $('L'+s).innerHTML = h;
 }
@@ -1145,10 +1188,10 @@ function renderHand(){
     const ok=okFor(id);
     const cls = `ht ${ok?'ok':''} ${o && !ok ? 'no':''} ${riichiMode&&ok?'rc':''} ${selId===id&&ok?'sel':''}`;
     h+=`<div class="${cls}" data-id="${id}" style="left:${x}px;width:${W}px;height:${H}px">${img(id)}</div>`;
-    x+=W;
+    x+=W*STEP;
   };
   base.forEach(put);
-  if(drawn!=null){ x+=Math.round(W*0.3); put(drawn); }
+  if(drawn!=null){ x+=W*0.25; put(drawn); }
   // 鳴いた牌
   $('mymelds').innerHTML = meldsHtml(0, LAY.meldRight, LAY.meldTop, LAY.meldW);
   const el=$('hand'); el.innerHTML=h;
@@ -1203,13 +1246,14 @@ function updateButtons(){
   const T = [
     ['naki', `鳴き：${OPT.naki?'あり':'なし'}`, 'なしで自動スキップ', !OPT.naki],
     ['hint', `ヒント：${OPT.hint?'表示':'非表示'}`, '切った後の待ち', false],
-    ['speed', `CPU：${OPT.fast?'はやい':'ふつう'}`, '打牌の速さ', OPT.fast],
+    ['speed', `速さ：${OPT.fast?'はやい':'ふつう'}`, 'CPUの打牌', OPT.fast],
+    ['level', `強さ：${LEVELS[OPT.level]}`, 'CPUの強さ', OPT.level!=='normal'],
     ['sound', `効果音：${OPT.sound?'あり':'なし'}`, '牌の音・発声', !OPT.sound],
     ['yaku', '役一覧', '翻数と条件', false],
   ];
   document.querySelectorAll('[data-toggles]').forEach(el=>{
     const list = el.dataset.toggles==='desk' ? [['tsumogiri','ツモ切り','卓を右クリックでも',false], ...T]
-      : el.dataset.toggles==='mini' ? [['tsumogiri','ツモ切り','',false], T[0], T[4]] : T;
+      : el.dataset.toggles==='mini' ? [['tsumogiri','ツモ切り','',false], T[0], T[5]] : T;
     el.innerHTML = list.map(([a,t,sub,on])=>`<button class="pb ${on?'on':''}" data-act="${a}">${t}<small>${sub}</small></button>`).join('');
   });
   saveOpt();
@@ -1229,6 +1273,7 @@ document.addEventListener('click', e=>{
   else if(a==='naki'){ OPT.naki=!OPT.naki; updateButtons(); }
   else if(a==='hint'){ OPT.hint=!OPT.hint; updateButtons(); if(G&&G.hands) renderHint(); }
   else if(a==='speed'){ OPT.fast=!OPT.fast; updateButtons(); }
+  else if(a==='level'){ const L=Object.keys(LEVELS); OPT.level=L[(L.indexOf(OPT.level)+1)%L.length]; updateButtons(); }
   else if(a==='menu'){ renderMenu(); $('menu').classList.add('show'); }
   else if(a==='close'){ $('menu').classList.remove('show'); }
   else if(a==='new'){ if(confirm('今の対局をやめて、はじめからやり直しますか？')){ $('menu').classList.remove('show'); handToken++; pending=null; G=null; showStart(); } }
@@ -1248,7 +1293,7 @@ function placeInfo(top, bottom, left, right){
   el.removeAttribute('style');
   Object.assign(el.style, {top:top+'px', left, right, maxHeight:h+'px', maxWidth:'560px'});
 }
-let LAY = {mode:'desk', HW:60, meldW:42, meldRight:1310, meldTop:935};
+let LAY = {mode:'desk', HW:66, meldW:46, meldRight:1310, meldTop:930};
 function fit(){
   const vw=innerWidth, vh=innerHeight;
   const compact = vw < vh || Math.min(vw, vh) < 600;
@@ -1259,19 +1304,19 @@ function fit(){
   if(!compact){
     // パソコン：これまでの横長レイアウト
     W=1320; H=1000; s=Math.min(vw/W, vh/H);
-    LAY = {mode:'desk', HW:60, meldW:42, meldRight:1310, meldTop:935};
-    put(hand, {left:'24px', top:'902px'});
+    LAY = {mode:'desk', HW:66, meldW:46, meldRight:1310, meldTop:930};
+    put(hand, {left:'20px', top:'905px'});
     if(acts.parentNode!==st) st.appendChild(acts);
     put(acts, {});
     put(st, {width:W+'px', height:H+'px', transform:`scale(${s})`, left:((vw-W*s)/2)+'px', top:((vh-H*s)/2)+'px'});
   } else if(vw < vh){
     // スマホ縦持ち：上に局の表示、真ん中に卓、下に操作と手牌
     W=920; s=vw/W; H=vh/s;
-    const top = 58/s, HW = 58, handH = HW/0.743;
+    const top = 58/s, HW = (W-12)/(13*STEP+1.25), handH = HW/0.743;
     const handY = H - handH - 10/s;
-    const meldW = 44, meldTop = handY - meldW/0.743 - 22;
+    const meldW = 52, meldTop = handY - meldW/0.743 - 24;
     LAY = {mode:'port', HW, meldW, meldRight:W-10, meldTop};
-    put(hand, {left:'10px', top:handY+'px'});
+    put(hand, {left:'6px', top:handY+'px'});
     put(st, {width:W+'px', height:H+'px', transform:`scale(${s})`, left:'0px', top:'0px'});
     put($('table'), {top:top+'px'});
     put(mini, {left:'6px', right:'6px', top:'6px'});
@@ -1279,15 +1324,15 @@ function fit(){
     if(acts.parentNode!==ui) ui.appendChild(acts);
     const ab = (H-meldTop)*s+10;
     put(acts, {left:'8px', right:'8px', bottom:ab+'px', justifyContent:'center'});
-    placeInfo((top+910)*s+52, vh-ab-58, '8px', '8px');
+    placeInfo((top+910)*s+46, vh-ab-6, '8px', '8px');
   } else {
     // スマホ横持ち：左に卓、右に局の表示と操作、下いっぱいに手牌
     H=1000; s=vh/H; W=vw/s;
-    const HW = Math.min(150, (W-130)/15.4), handH = HW/0.743;
+    const HW = Math.min(150, (W-40)/(13*STEP+1.25)), handH = HW/0.743;
     const handY = H - handH - 6;
-    const meldW = Math.min(HW*0.7, 80), meldTop = handY - meldW/0.743 - 10;
+    const meldW = Math.min(HW*0.7, 92), meldTop = handY - meldW/0.743 - 10;
     LAY = {mode:'land', HW, meldW, meldRight:W-10, meldTop};
-    put(hand, {left:'110px', top:handY+'px'});
+    put(hand, {left:'20px', top:handY+'px'});
     put(st, {width:W+'px', height:H+'px', transform:`scale(${s})`, left:'0px', top:'0px'});
     const rx = 925*s;
     put(mini, {left:rx+'px', right:'6px', top:'6px'});
