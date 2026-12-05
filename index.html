@@ -72,10 +72,10 @@ img[src$="back.svg"]{filter:var(--bkf,none)}
 
 /* キャラ */
 .face{position:relative;display:inline-block;width:30px;height:30px;border-radius:50%;overflow:hidden;background:#efe4cc;flex:none;box-shadow:0 0 0 2px rgba(217,180,106,.55),0 1px 2px #000}
-.face img{position:absolute;width:230.8%;left:-65.4%;top:-26.9%;max-width:none}
+.face img{width:100%;height:100%;display:block}
 .sr .nm{display:flex;align-items:center;gap:7px;min-width:0}
 .sr .nm .tx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cutin{position:absolute;width:280px;height:420px;pointer-events:none;z-index:45;transform:translate(-50%,-50%);animation:cutin 1.5s ease-out forwards;filter:drop-shadow(0 6px 12px rgba(0,0,0,.7))}
+.cutin{position:absolute;width:300px;height:440px;object-fit:contain;pointer-events:none;z-index:45;transform:translate(-50%,-50%);animation:cutin 1.5s ease-out forwards;filter:drop-shadow(0 6px 12px rgba(0,0,0,.7))}
 @keyframes cutin{0%{opacity:0;transform:translate(-50%,-42%) scale(.92)}14%{opacity:1;transform:translate(-50%,-50%) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-52%)}}
 .card{position:relative}
 .card .por{float:right;height:clamp(110px,20vh,170px);margin:-6px -6px 0 6px;pointer-events:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
@@ -364,8 +364,8 @@ const CHARS = {
   zundamon:{name:'ずんだもん'}, metan:{name:'四国めたん'}, zunko:{name:'東北ずん子'},
   kiritan:{name:'東北きりたん'}, itako:{name:'東北イタコ'}, sora:{name:'九州そら'},
 };
-const charImg = (c, happy) => `chars/${c}${happy?'_happy':''}.svg`;
-const faceHtml = c => c ? `<span class="face"><img src="${charImg(c)}" alt="" onerror="this.remove()"></span>` : '';
+const charImg = (c, happy) => `chars/${c}${happy?'_happy':''}.png`;
+const faceHtml = c => c ? `<span class="face"><img src="chars/${c}_face.png" alt="" onerror="this.remove()"></span>` : '';
 let SEATCHAR = [null,null,null,null];
 let NAMES = ['あなた','CPU1','CPU2','CPU3'];
 const VO = {};
@@ -434,7 +434,7 @@ function stamp(id){
   REC.stamps[id] = new Date().toLocaleDateString('ja-JP'); NEWGOT.push(id); saveRec();
 }
 const CREDIT = '音声：' + Object.values(CHARS).map(c=>'VOICEVOX:'+c.name).join('、') +
-  '<br>立ち絵：東北ずん子・ずんだもんプロジェクトのキャラクターのファンアート（このゲーム用に作成）';
+  '<br>立ち絵：東北ずん子・ずんだもんプロジェクト 公式イラスト（zunko.jp、非商用利用）';
 function showRecord(){
   const el=$('yakuModal'), n=Object.keys(REC.stamps).length, g=REC.games||0;
   const avg = g ? (REC.ranks.reduce((a,c,i)=>a+c*(i+1),0)/g).toFixed(2) : '—';
