@@ -14,6 +14,7 @@ const isYaochu = k => k >= 27 || k % 9 === 0 || k % 9 === 8;
 const suitOf = k => (k / 9) | 0;
 
 function tileFile(id) {
+  if (id >= 136) return 'f' + (id - 135);   // 花牌（春夏秋冬）
   const k = id >> 2;
   if (isRed(id)) return '0' + SUITS[suitOf(k)];
   return kindFile(k);
@@ -209,7 +210,9 @@ function scoreWin(o) {
     if (dora) list.push({ name: 'ドラ', han: dora });
     if (aka) list.push({ name: '赤ドラ', han: aka });
     if (ura) list.push({ name: '裏ドラ', han: ura });
-    han += dora + aka + ura;
+    const hana = o.flowers || 0;
+    if (hana) list.push({ name: '花牌', han: hana });
+    han += dora + aka + ura + hana;
     const base = basePoints(han, fu, 0);
     cands.push({ yaku: list, han, fu, base, yakuman: 0, form, dora, aka, ura });
   }

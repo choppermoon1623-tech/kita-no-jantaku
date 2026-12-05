@@ -109,6 +109,10 @@ img[src$="back.svg"]{filter:var(--bkf,none)}
 .stp small{display:block;color:#a8946e;font-size:11px}
 .unl div{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dotted rgba(217,180,106,.2);font-size:14px}
 .unl .ok{color:#7fe0a4}.unl .ng{color:#8d7a58}
+.wm{font-size:12px;font-weight:800;padding:1px 5px;border-radius:4px;background:#d9b46a;color:#2a1b10}
+.fl{font-size:12px;font-weight:800;padding:1px 5px;border-radius:4px;background:#e58fb0;color:#3a0f22}
+.fli{width:16px;height:22px;vertical-align:middle;margin-left:2px}
+.tag.wm2{background:#d9b46a;color:#2a1b10}
 #panel .felts .sw{width:24px;height:24px}
 #panel .felts span{white-space:nowrap}
 @media (max-width:640px){.stamps{grid-template-columns:repeat(3,1fr);gap:6px}.stp{padding:6px 3px;font-size:11px}.stp .m{width:38px;height:38px;font-size:18px}.stp small{font-size:10px}.card .por{position:absolute;float:none;right:6px;top:6px;height:96px;margin:0}}
@@ -318,7 +322,7 @@ const ROUND_NAMES = ['東','南','西'];
 const KANJI = ['一','二','三','四'];
 
 // ---------- 設定 ----------
-const OPT = Object.assign({naki:true, hint:true, fast:false, length:1, sound:true, felt:'wine', level:'normal', me:'zundamon', voice:true, back:'ame'},
+const OPT = Object.assign({naki:true, hint:true, fast:false, length:1, sound:true, felt:'wine', level:'normal', me:'zundamon', voice:true, back:'ame', flower:false, wareme:false},
   (()=>{ try{ return JSON.parse(localStorage.getItem('kitaJantakuOpt')||'{}'); }catch(e){ return {}; } })());
 function saveOpt(){ try{ localStorage.setItem('kitaJantakuOpt', JSON.stringify(OPT)); }catch(e){} }
 const LEVELS = {easy:'イージー', normal:'ふつう', hard:'ハード'};
@@ -463,6 +467,11 @@ function showRecord(){
 
 const AUTO = /auto/.test(location.search);   // テスト用：自分の席もCPUが打つ
 const isHuman = s => s===0 && !AUTO;
+// テスト用：?flower=1&wareme=1 でルールを指定
+if(AUTO){ const q=new URLSearchParams(location.search); if(q.has('flower')) OPT.flower=q.get('flower')==='1'; if(q.has('wareme')) OPT.wareme=q.get('wareme')==='1'; }
+const isFlower = id => id >= 136;
+const FLOWER_NAMES = ['春','夏','秋','冬'];
+const ruleText = () => [OPT.flower?'春夏秋冬あり':'', OPT.wareme?'割れ目あり':''].filter(Boolean).join('・');
 // テスト用：?levels=hard,normal,easy,normal で席ごとの強さを変える
 const AUTO_LEVELS = (new URLSearchParams(location.search).get('levels')||'').split(',').filter(Boolean);
 const lvOf = s => AUTO_LEVELS.length===4 ? AUTO_LEVELS[s] : OPT.level;
@@ -575,7 +584,7 @@ function showYaku(){
     <div class="ycols">${YAKU_LIST.map(([g,list])=>`<section><h3>${g}</h3><table>${list.map(([n,a,b,d])=>
       `<tr><th>${n}</th><td class="hn">${a}<span>／</span>${b}</td><td class="ds">${d}</td></tr>`).join('')}</table></section>`).join('')}
     <section class="note"><h3>ドラ（役ではない）</h3><p>ドラ・赤ドラ（赤五萬・赤五筒・赤五索）・裏ドラ（立直のみ）・カンドラは1枚1翻。役が1つ以上あるときだけ数える。<br>
-      13翻以上は数え役満。役満どうしは重ねて数える。人和は採用していない。<br><b>流し満貫</b>：流局したとき、自分の捨て牌がすべて1・9・字牌で、1枚も鳴かれていなければ満貫（ツモと同じ払い方。本場は付かず、聴牌料は払わない）。<br><b>ダブロン</b>：2人が同時にロンしたら両方和了。本場と供託は放銃者から近い人がもらう。3人同時なら三家和で流局。</p></section></div></div>`;
+      13翻以上は数え役満。役満どうしは重ねて数える。人和は採用していない。<br><b>流し満貫</b>：流局したとき、自分の捨て牌がすべて1・9・字牌で、1枚も鳴かれていなければ満貫（ツモと同じ払い方。本場は付かず、聴牌料は払わない）。<br><b>ダブロン</b>：2人が同時にロンしたら両方和了。本場と供託は放銃者から近い人がもらう。3人同時なら三家和で流局。<br><b>春夏秋冬（選択ルール）</b>：花牌4枚を加えた140枚。引いたら自動で抜いて山の後ろから補充。抜いた枚数ぶん1翻（ドラと同じく、役があるときだけ）。<br><b>割れ目（選択ルール）</b>：親から打つ順にサイコロの目の数だけ数えた席が割れ目。その局、割れ目の人が払う点・受け取る点（和了・流し満貫）は2倍。本場・供託・聴牌料は2倍にしない。</p></section></div></div>`;
   el.classList.add('show');
   $('yClose').onclick = () => el.classList.remove('show');
   el.onclick = e => { if(e.target===el) el.classList.remove('show'); };
@@ -590,8 +599,9 @@ let handToken = 0;
 function newGame(length){
   pickChars(); NEWGOT = [];
   G = {length, scores:[25000,25000,25000,25000], round:0, honba:0, kyotaku:0,
-       startSeat: Math.floor(Math.random()*4), log:[], over:false, dealtIn:false};
-  $('mode').textContent = length===1 ? '東風戦' : '半荘戦';
+       startSeat: Math.floor(Math.random()*4), log:[], over:false, dealtIn:false,
+       useFlower: !!OPT.flower, useWareme: !!OPT.wareme};
+  $('mode').textContent = (length===1 ? '東風戦' : '半荘戦') + (ruleText() ? '・'+ruleText() : '');
   gameLoop();
 }
 const dealerSeat = () => (G.startSeat + G.round) % 4;
@@ -601,9 +611,14 @@ const roundWind = () => Math.floor(G.round / 4);
 function log(t){ G.log.push(t); if(G.log.length>60) G.log.shift(); renderLog(); }
 
 function setupHand(){
-  const wall = [...Array(136).keys()];
+  const wall = [...Array(G.useFlower ? 140 : 136).keys()];
   for(let i=wall.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [wall[i],wall[j]]=[wall[j],wall[i]]; }
   const dead = wall.splice(-14);
+  // 王牌（ドラ表示牌・嶺上牌）には花牌を置かない
+  for(let i=0;i<dead.length;i++) if(isFlower(dead[i])){
+    let j; do { j=Math.floor(Math.random()*wall.length); } while(isFlower(wall[j]));
+    [dead[i], wall[j]] = [wall[j], dead[i]];
+  }
   Object.assign(G, {
     live: wall, dead, kanCount:0, doraInd:[dead[0]], uraInd:[dead[5]],
     hands:[[],[],[],[]], melds:[[],[],[],[]], disc:[[],[],[],[]], drawn:[null,null,null,null],
@@ -611,11 +626,21 @@ function setupHand(){
     ippatsu:[false,false,false,false], tempFuriten:[false,false,false,false], riichiFuriten:[false,false,false,false],
     safe:[new Set(),new Set(),new Set(),new Set()], firstGo:true, firstWinds:[], kanOwners:[],
     reveal:[false,false,false,false], turn:dealerSeat(), last:null, newDisc:null,
-    dice:[1+Math.floor(Math.random()*6), 1+Math.floor(Math.random()*6)]
+    dice:[1+Math.floor(Math.random()*6), 1+Math.floor(Math.random()*6)],
+    flowers:[[],[],[],[]], nuki:0, total:wall.length+14
   });
   const d = dealerSeat();
+  // 割れ目：サイコロの目の数だけ親から反時計回り（打つ順）に数えた席
+  G.wareme = G.useWareme ? (d + G.dice[0] + G.dice[1] - 1) % 4 : -1;
   for(let r=0;r<3;r++) for(let i=0;i<4;i++){ const s=(d+i)%4; G.hands[s].push(...G.live.splice(0,4)); }
   for(let i=0;i<4;i++){ const s=(d+i)%4; G.hands[s].push(G.live.shift()); }
+  // 配牌の花牌は親から順に抜いて、山の後ろから補充する
+  for(let i=0;i<4;i++){ const s=(d+i)%4;
+    while(G.hands[s].some(isFlower)){
+      const f=G.hands[s].find(isFlower); G.hands[s].splice(G.hands[s].indexOf(f),1);
+      G.flowers[s].push(f); G.nuki++; G.hands[s].push(G.live.pop());
+    }
+  }
   for(let s=0;s<4;s++) G.hands[s] = sortIds(G.hands[s]);
 }
 
@@ -644,7 +669,7 @@ function winContext(s, winId, tsumo, extra={}){
     concealed: conc, melds: G.melds[s], winId, tsumo, isDealer: s===dealerSeat(),
     seatWind: seatWind(s), roundWind: roundWind(),
     riichi: G.riichi[s] && !G.doubleRiichi[s], doubleRiichi: G.doubleRiichi[s], ippatsu: G.ippatsu[s],
-    doraInd: G.doraInd, uraInd: G.uraInd, ...extra
+    doraInd: G.doraInd, uraInd: G.uraInd, flowers: G.flowers[s].length, ...extra
   };
 }
 function canRon(s, tileId, extra={}){
@@ -679,7 +704,14 @@ async function playHand(token){
     G.turn = cur;
     if(needDraw){
       if(!rinshan && G.live.length===0) return {type:'exhaust'};
-      const id = rinshan ? drawRinshan() : G.live.shift();
+      let id = rinshan ? drawRinshan() : G.live.shift();
+      while(isFlower(id)){
+        G.flowers[cur].push(id); G.nuki++;
+        shout(cur, FLOWER_NAMES[id-136]); log(`${NAMES[cur]}：花牌（${FLOWER_NAMES[id-136]}）を抜く`);
+        render(); await sleep(speed(500));
+        if(token!==handToken) return {type:'cancel'};
+        id = G.live.length ? G.live.pop() : G.dead.pop();
+      }
       G.hands[cur].push(id); G.drawn[cur] = id;
       if(isHuman(cur)) sfx('draw');
       render();
@@ -1130,7 +1162,7 @@ async function settle(res){
       STATS.nagashi++;
       for(const w of nagashi){
         const pay = payment(2000, w===d, true);
-        for(let o=0;o<4;o++){ if(o===w) continue; const p = w===d ? pay.all : (o===d ? pay.dealer : pay.other); G.scores[o]-=p; G.scores[w]+=p; }
+        for(let o=0;o<4;o++){ if(o===w) continue; const p = (w===d ? pay.all : (o===d ? pay.dealer : pay.other))*((o===G.wareme||w===G.wareme)?2:1); G.scores[o]-=p; G.scores[w]+=p; }
         shout(w, '流し満貫'); log(`${NAMES[w]}：流し満貫`);
         if(w===0) stamp('nagashi');
       }
@@ -1186,9 +1218,10 @@ function winOne(res, s, i, n, d){
   let gain=0;
   if(tsumo){
     for(let o=0;o<4;o++){ if(o===s) continue;
-      const p = (isD ? pay.all : (o===d ? pay.dealer : pay.other)) + hb*100;
+      const w2 = (o===G.wareme || s===G.wareme) ? 2 : 1;
+      const p = (isD ? pay.all : (o===d ? pay.dealer : pay.other))*w2 + hb*100;
       G.scores[o]-=p; gain+=p; }
-  } else { const p = pay.total + hb*300; G.scores[res.from]-=p; gain+=p; }
+  } else { const p = pay.total*((res.from===G.wareme || s===G.wareme) ? 2 : 1) + hb*300; G.scores[res.from]-=p; gain+=p; }
   if(i===0){ gain += G.kyotaku*1000; G.kyotaku=0; }
   G.scores[s]+=gain;
   // 記録とスタンプ（自分）
@@ -1214,12 +1247,14 @@ function winOne(res, s, i, n, d){
     }
   }
   const conc = sortIds(ctx.concealed.filter(id=>id!==res.winId));
-  const ptsText = tsumo ? (isD ? `${pay.all}点オール` : `${pay.other}・${pay.dealer}点`) : `${pay.total}点`;
+  const wmHit = G.wareme>=0 && (s===G.wareme || (tsumo ? true : res.from===G.wareme));
+  const ptsText = (tsumo ? (isD ? `${pay.all}点オール` : `${pay.other}・${pay.dealer}点`) : `${pay.total}点`)
+    + (wmHit ? `<div style="font-size:15px;color:#d9b46a">割れ目（${NAMES[G.wareme]}）の払い・受け取りは2倍</div>` : '');
   const title = n>1 ? `ダブロン ${i+1}/${n}` : (tsumo?'ツモ':'ロン');
   const html = `<div class="card"><img class="por" src="${charImg(SEATCHAR[s])}" alt="" onerror="this.remove()"><h2>${title}</h2>
     <div class="who">${NAMES[s]}${isD?'（親）':''}${tsumo?'':' ← '+NAMES[res.from]}</div>
     <div class="wh">${conc.map(id=>img(id)).join('')}<span class="gap"></span>${img(res.winId)}
-      ${G.melds[s].map(m=>'<span class="gap"></span>'+m.tiles.map((id,j)=>img(m.type==='ankan'&&(j===0||j===3)?null:id)).join('')).join('')}</div>
+      ${G.melds[s].map(m=>'<span class="gap"></span>'+m.tiles.map((id,j)=>img(m.type==='ankan'&&(j===0||j===3)?null:id)).join('')).join('')}${G.flowers[s].length?'<span class="gap"></span>'+G.flowers[s].map(id=>img(id)).join(''):''}</div>
     <div class="lbl">ドラ表示牌 ${G.doraInd.map(mini).join('')}${(ctx.riichi||ctx.doubleRiichi)?'　裏ドラ表示牌 '+G.uraInd.map(mini).join(''):''}</div>
     <div class="yk">${r.yaku.map(y=>`<span>${y.name}</span><span class="h">${y.yakuman?'役満':y.han+'翻'}</span>`).join('')}</div>
     <div class="tot">${r.yakuman?'':`${r.fu}符 ${r.han}翻　`}${r.limit?r.limit+'　':''}${ptsText}</div>
@@ -1280,6 +1315,10 @@ function showStart(){
     <div class="opt" id="oLen"><button data-v="1" class="${OPT.length===1?'on':''}">東風戦</button><button data-v="2" class="${OPT.length===2?'on':''}">半荘戦</button></div>
     <div class="lbl">CPU の強さ</div>
     <div class="opt" id="oLv">${Object.entries(LEVELS).map(([k,v])=>`<button data-v="${k}" class="${OPT.level===k?'on':''}">${v}</button>`).join('')}</div>
+    <div class="lbl">追加ルール</div>
+    <div class="opt" id="oFl"><button data-v="0" class="${!OPT.flower?'on':''}">花牌なし</button><button data-v="1" class="${OPT.flower?'on':''}">春夏秋冬あり</button></div>
+    <div class="opt" id="oWm"><button data-v="0" class="${!OPT.wareme?'on':''}">割れ目なし</button><button data-v="1" class="${OPT.wareme?'on':''}">割れ目あり</button></div>
+    <div class="who" style="font-size:13px;margin:2px 0 4px">春夏秋冬：引いたら抜いて補充、1枚1翻／割れ目：サイコロで決まる席の払い・受け取りが2倍</div>
     <div class="lbl">CPU の打つ速さ</div>
     <div class="opt" id="oSp"><button data-v="0" class="${!OPT.fast?'on':''}">ふつう</button><button data-v="1" class="${OPT.fast?'on':''}">はやい</button></div>
     <div class="lbl">あなたの相棒（あなたの発声と、トップのときのお祝い）</div>
@@ -1293,6 +1332,8 @@ function showStart(){
   setFelt(OPT.felt); setBack(OPT.back);
   m.querySelectorAll('#oMe button').forEach(b=>b.onclick=()=>{OPT.me=b.dataset.v; saveOpt(); showStart(); if(OPT.voice){ voiceAudio(OPT.me,'hello').cloneNode().play().catch(()=>{}); }});
   $('recOpen').onclick=()=>showRecord();
+  m.querySelectorAll('#oFl button').forEach(b=>b.onclick=()=>{OPT.flower=b.dataset.v==='1'; saveOpt(); showStart();});
+  m.querySelectorAll('#oWm button').forEach(b=>b.onclick=()=>{OPT.wareme=b.dataset.v==='1'; saveOpt(); showStart();});
   m.querySelectorAll('#oLen button').forEach(b=>b.onclick=()=>{OPT.length=+b.dataset.v; showStart();});
   m.querySelectorAll('#oLv button').forEach(b=>b.onclick=()=>{OPT.level=b.dataset.v; updateButtons(); showStart();});
   m.querySelectorAll('#oSp button').forEach(b=>b.onclick=()=>{OPT.fast=b.dataset.v==='1'; updateButtons(); showStart();});
@@ -1384,19 +1425,22 @@ function meldsHtml(s, right, top, w){
 const SIDE_OF = [0,3,2,1];
 function renderWall(s){
   const sideIdx = SIDE_OF[s];
-  const start = SIDE_OF[dealerSeat()]*17 + (G.dice[0]+G.dice[1]);
-  const front = 136 - 14 - G.live.length - G.kanCount;   // 前から取った枚数
-  const back = G.kanCount;                                  // 後ろから取った枚数
+  const T = G.total || 136, N = T/2;
+  const LEN = T===140 ? [18,17,18,17] : [17,17,17,17];
+  const OFF = [0, LEN[0], LEN[0]+LEN[1], LEN[0]+LEN[1]+LEN[2]];
+  const start = OFF[SIDE_OF[dealerSeat()]] + (G.dice[0]+G.dice[1]);
+  const back = G.kanCount + (G.nuki||0);                    // 後ろから取った枚数（嶺上・花牌の補充）
+  const front = T - 14 - G.live.length - back;              // 前から取った枚数
   let h='';
-  for(let i=0;i<17;i++){
-    const ring = sideIdx*17 + i;
-    const st = (ring - start + 68*2) % 68;     // 取る順番での山番号
+  for(let i=0;i<LEN[sideIdx];i++){
+    const ring = OFF[sideIdx] + i;
+    const st = (ring - start + N*2) % N;       // 取る順番での山番号
     const t0 = st*2, t1 = st*2+1;
-    const present = j => j>=front && j < 136-back;
+    const present = j => j>=front && j < T-back;
     const n = (present(t0)?1:0) + (present(t1)?1:0);
     if(!n) continue;
-    const x = 671 - (i+1)*26;
-    const di = 65 - st; // ドラ表示牌の山
+    const x = 671 + (LEN[sideIdx]-17)*13 - (i+1)*26;
+    const di = N - 3 - st; // ドラ表示牌の山
     const face = (di>=0 && di<G.doraInd.length && present(t0)) ? `<img src="tiles/${tileFile(G.doraInd[di])}.svg">` : '';
     h+=`<div class="stack ${n===2?'s2':'s1'}" style="left:${x}px;top:${n===2?776:782}px">${face}</div>`;
   }
@@ -1413,7 +1457,7 @@ function renderCenter(){
     const rot=[0,-90,180,90][s];
     h+=`<div class="seatlab" style="transform:rotate(${rot}deg)"><div class="in">
       <span class="wind ${s===d?'oya':''}">${WINDS[seatWind(s)]}</span>
-      <span class="score ${G.turn===s?'turn':''}">${G.scores[s]}</span><span class="rb ${G.riichi[s]?'on':''}"></span></div></div>`;
+      <span class="score ${G.turn===s?'turn':''}">${G.scores[s]}</span><span class="rb ${G.riichi[s]?'on':''}"></span>${G.wareme===s?'<span class="wm">割</span>':''}${G.flowers[s].length?'<span class="fl">花'+G.flowers[s].length+'</span>':''}</div></div>`;
   }
   $('labs').innerHTML=h;
   $('dice').innerHTML=G.dice.map(v=>`<span class="die">${v}</span>`).join('');
@@ -1478,14 +1522,14 @@ function renderPanel(){
   $('mDora').innerHTML = G.doraInd.map(id=>`<img src="tiles/${tileFile(id)}.svg">`).join('');
   const d=dealerSeat();
   $('pscores').innerHTML = $('scores').innerHTML = [0,1,2,3].map(s=>`<div class="sr ${s===0?'me':''}"><span class="wind ${s===d?'oya':''}">${WINDS[seatWind(s)]}</span>
-    <span class="nm">${faceHtml(SEATCHAR[s])}<span class="tx">${NAMES[s]}</span>${G.riichi[s]?'<span class="tag">リーチ</span>':''}</span><span class="pt2">${G.scores[s].toLocaleString()}</span></div>`).join('');
+    <span class="nm">${faceHtml(SEATCHAR[s])}<span class="tx">${NAMES[s]}</span>${G.riichi[s]?'<span class="tag">リーチ</span>':''}${G.wareme===s?'<span class="tag wm2">割れ目</span>':''}${(G.flowers[s]||[]).map(id=>`<img class="fli" src="tiles/${tileFile(id)}.svg" alt="${FLOWER_NAMES[id-136]}">`).join('')}</span><span class="pt2">${G.scores[s].toLocaleString()}</span></div>`).join('');
 }
 function renderLog(){ $('log').innerHTML = G.log.slice().reverse().map(t=>`<div>${t}</div>`).join(''); }
 
 const SHOUT_POS = [[450,700],[700,450],[450,200],[200,450]];
 const CUTIN_POS = [[450,640],[690,450],[450,260],[210,450]];
 function shout(s, text){
-  sfx({'ポン':'call','チー':'call','カン':'kan','リーチ':'riichi','ロン':s===0?'win':'lose','ツモ':s===0?'win':'lose','流し満貫':'win'}[text] || 'ryukyoku');
+  sfx({'春':'draw','夏':'draw','秋':'draw','冬':'draw','ポン':'call','チー':'call','カン':'kan','リーチ':'riichi','ロン':s===0?'win':'lose','ツモ':s===0?'win':'lose','流し満貫':'win'}[text] || 'ryukyoku');
   const line = {'ポン':'pon','チー':'chi','カン':'kan','リーチ':'riichi','ロン':'ron','ツモ':'tsumo'}[text];
   if(line) voice(s, line);
   if(!AUTO && SEATCHAR[s] && ['リーチ','ロン','ツモ','流し満貫'].includes(text)){
