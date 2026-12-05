@@ -441,7 +441,7 @@ function aiDiscard(view) {
     else W = minSh >= 2 ? 50 : minSh === 1 ? 12 : 3;
   }
   // オーラス：トップ目は守りを厚く、ラス目は押す
-  if (W && view.st && view.st.allLast) W *= view.st.rank === 0 ? 1.5 : view.st.rank === 3 ? 0.7 : 1;
+  if (W && view.st && view.st.allLast) W *= view.st.rank === 0 ? (view.st.wTop || 1.5) : view.st.rank === 3 ? 0.7 : 1;
   let best = null, bestScore = -Infinity;
   for (const x of cands) {
     let s = -x.sh * 100 + x.uk;

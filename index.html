@@ -320,7 +320,7 @@ details.more summary{cursor:pointer;color:var(--gold);font-size:16px;padding:6px
 .delta i.up{color:#7fe0a4}.delta i.dn{color:#ff8a80}
 .delta .gotop{box-shadow:0 0 0 2px #ffd257,0 0 14px rgba(255,210,87,.6)}
 .hist{margin:8px 0 2px;padding:6px 8px;border-radius:8px;background:rgba(255,255,255,.04)}
-.hist svg{height:96px;display:block}
+
 .hl{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:13px;color:#d8c8a6;justify-content:center}
 .hl i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:4px;vertical-align:middle}
 .hl2{font-size:14px;color:#ffd257;margin-top:4px}
@@ -350,22 +350,28 @@ body.compact .ht:not(.rec)::after{content:"";position:absolute;left:0;right:0;to
 .selTip.l{left:0;transform:none}.selTip.r{left:auto;right:0;transform:none}
 #panel .felts{display:none}
 #menu .felts{flex-wrap:nowrap}#menu .felts span,#menu .felts label{white-space:nowrap}
-@media (max-width:640px){ .card .por:not(.bigp){height:80px} .fin .big{height:clamp(120px,20vh,180px)} }
-@media (max-height:520px) and (min-aspect-ratio:3/2){ .fin .rt{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;max-width:none;align-items:start} .fin .rt .rank{grid-column:1} .fin .rt .who,.fin .rt .newgot{grid-column:1} .fin .rt .hx{grid-column:2;grid-row:1/span 3} .fin .big{height:38vh} }
-@media (max-height:520px){ .fin .big{height:44vh} .hist{margin:4px 0 0;padding:2px 6px} .hist svg{height:52px} .hl{font-size:11px} .rank{font-size:16px!important;row-gap:0!important;margin:4px auto!important} .fin .rt .who{font-size:14px;margin:2px 0} .hl2{font-size:12px;margin-top:2px} .banner b{font-size:56px} }
+@media (max-width:640px){ .card .por:not(.bigp){height:116px} .fin .big{height:clamp(120px,20vh,180px)} }
+@media (max-height:520px) and (min-aspect-ratio:3/2){ .fin .rt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 12px;max-width:none;align-items:start} .fin .rt .rank{grid-column:1;width:auto!important;grid-template-columns:44px 1fr auto!important} .fin .rt .who,.fin .rt .newgot{grid-column:1} .fin .rt .hx{grid-column:2;grid-row:1/span 3} .fin .big{height:38vh} }
+@media (max-height:520px){ .fin .big{height:44vh} .hist{margin:4px 0 0;padding:2px 6px} .hl{font-size:11px} .rank{font-size:16px!important;row-gap:0!important;margin:4px auto!important} .fin .rt .who{font-size:14px;margin:2px 0} .hl2{font-size:12px;margin-top:2px} .banner b{font-size:56px} }
 #lastd{display:none}
 body.compact #lastd{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 10px;border-radius:10px;background:rgba(255,255,255,.04)}
 #lastd .lt{font-size:12px;color:#bda57a;writing-mode:horizontal-tb}
 #lastd .ld{display:flex;align-items:center;gap:3px}
 #lastd .ld img{width:34px;height:46px}
 #ui > #lastd{background:rgba(20,12,6,.6)} #ui > #lastd .lt{display:none} #ui > #lastd .ld img{width:30px;height:40px}
-#plog.one div:nth-child(n+2){display:none}
+#plog.one div:nth-child(n+3){display:none}
 #lastd .ld.now img{outline:2px solid #ffd257;border-radius:4px}
 #lastd .face{width:26px;height:26px}
 #lastd i{font-style:normal;color:#777;width:26px;text-align:center}
 /* r3 */
-.ab .ctime{position:absolute;left:12%;right:12%;bottom:5px;height:3px;border-radius:2px;background:#ffd257;transform-origin:left;animation:ctime linear forwards}
-@keyframes ctime{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.ab .ctime{position:absolute;left:12%;right:12%;bottom:5px;height:3px;border-radius:2px;background:#ffd257;transform-origin:left;transition:transform .1s linear}
+.ab .ctime.hurry{background:#ff5a5a;box-shadow:0 0 6px #ff5a5a}
+.autotag{position:absolute;transform:translate(-50%,-50%);font-size:24px;font-weight:900;color:#2a1b10;background:#ffd257;padding:3px 14px;border-radius:14px;z-index:62;pointer-events:none;animation:tpl 1.4s ease-out}
+.hist{overflow:hidden}.hist svg{display:block;margin:0 auto;max-width:100%}
+.hist svg text{font-size:12px}.hist svg text.b{font-size:11px;fill:rgba(255,255,255,.5)}
+.hl2{white-space:nowrap}
+.hl span{white-space:nowrap}
+@media (max-height:520px){ .hl{font-size:11px;gap:0 8px} .card.start .chars{display:grid;grid-template-columns:repeat(3,auto);justify-content:center} }
 .ab.skip{position:relative}
 .ht.deal{animation:dealin .32s ease-out backwards}
 @keyframes dealin{from{opacity:0;transform:translateY(-35%) rotateX(70deg)}}
@@ -377,12 +383,17 @@ body.compact #lastd{display:flex;align-items:center;justify-content:space-betwee
 @keyframes tpl{0%{opacity:0;transform:translate(-50%,-20%) scale(.6)}12%{opacity:1;transform:translate(-50%,-50%) scale(1)}85%{opacity:1}100%{opacity:0}}
 .plate .pi{position:absolute;right:-14px;top:-8px;padding:1px 6px;border-radius:10px;background:#ffd257;color:#2a1b10;font-size:14px;font-weight:900;box-shadow:0 1px 3px #000}
 body.compact .plate .pi{font-size:20px}
-.hist svg text{font-size:10px;fill:#bda57a}.hist svg text.b{font-size:9px;fill:rgba(255,255,255,.4)}
-.hist svg{height:auto!important}
+.hist svg text{fill:#bda57a}
 .credit.c2{display:none}
 @media (max-height:520px){ .card.start .sbody > .credit{display:none} .credit.c2{display:block;margin-top:8px} }
 body:has(#yakuModal.show) #modal .card{visibility:hidden}
 .ykhint{font-size:12px;color:#bda57a;margin-top:2px}
+/* r5 */
+@media (max-width:640px){ .card > .por{position:static!important;float:none!important;display:block;height:104px!important;margin:-4px auto 0!important} .card > .por.bigp{height:150px!important} }
+body.compact #acts{position:fixed}
+body.compact #acts .callwarn{position:absolute;left:0;right:0;top:100%;text-align:center;flex-basis:auto;margin-top:4px;line-height:1.35}
+body.lay-land #acts .callwarn{top:auto;bottom:100%;text-align:right;margin:0 0 4px}
+#log{flex-direction:column!important;justify-content:flex-start}
 /* r1：和了の演出 */
 .card .yk span{animation:ykin .32s ease-out backwards}
 @keyframes ykin{from{opacity:0;transform:translateY(8px)}}
@@ -416,11 +427,11 @@ body.compact #ring .rn{font-size:30px}
 body.compact .score{font-size:26px}
 /* r1：手牌のヒント */
 .ht::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:45%}
-body.compact .ht.sel{transform:translateY(-24%) scale(1.22);transform-origin:50% 100%;z-index:5}
+body.compact .ht.sel{transform:translateY(-26%) scale(1.32);transform-origin:50% 100%;z-index:5}
 .selTip{position:absolute;left:50%;bottom:104%;transform:translateX(-50%);white-space:nowrap;font-size:26px;font-weight:700;color:#2a1b10;background:#ffd257;padding:2px 10px;border-radius:12px;pointer-events:none;box-shadow:0 2px 6px rgba(0,0,0,.6)}
 .ht .dm{position:absolute;right:8%;top:5%;width:16%;height:12%;border-radius:2px;background:linear-gradient(#fff1a8,#d39a2a);box-shadow:0 0 5px #ffd257;pointer-events:none}
 .ht .sm{position:absolute;left:8%;top:5%;width:16%;aspect-ratio:1;border-radius:50%;background:#3fcf7a;box-shadow:0 0 4px #000;pointer-events:none}
-.ht.rec::after{content:"おすすめ";position:absolute;left:50%;top:100%;transform:translateX(-50%);font-size:14px;font-weight:800;color:#2a1b10;background:#7fe0a4;padding:0 6px;border-radius:8px;white-space:nowrap}
+.ht.rec::after{content:"おすすめ";position:absolute;left:50%;bottom:100%;margin-bottom:2px;transform:translateX(-50%);font-size:14px;font-weight:800;color:#2a1b10;background:#7fe0a4;padding:0 6px;border-radius:8px;white-space:nowrap}
 body.compact .ht.rec::after{font-size:22px}
 #hint .w img.ny,#mhint img.ny{opacity:.35}
 .pt.hk{outline:3px solid #ffd257;outline-offset:-2px;border-radius:6px}
@@ -637,6 +648,10 @@ function showRecord(){
 }
 
 const AUTO = /auto/.test(location.search);   // テスト用：自分の席もCPUが打つ
+const NOST = AUTO && /nost/.test(location.search);
+const TUNE = AUTO ? new URLSearchParams(location.search) : new URLSearchParams();   // 比較用の調整（自動対局だけ）   // 比較用：CPUに点数状況を見せない
+// 比較用：?seed=N で乱数を固定（同じ山・同じサイコロで前後を比べる）
+{ const sd = +new URLSearchParams(location.search).get('seed'); if(AUTO && sd){ let a=sd>>>0; Math.random=()=>{ a=(a+0x6D2B79F5)|0; let t=Math.imul(a^a>>>15,1|a); t=(t+Math.imul(t^t>>>7,61|t))^t; return ((t^t>>>14)>>>0)/4294967296; }; } }
 const isHuman = s => s===0 && !AUTO;
 // テスト用：?flower=1&wareme=1 でルールを指定
 if(AUTO){ const q=new URLSearchParams(location.search); if(q.has('flower')) OPT.flower=q.get('flower')==='1'; if(q.has('wareme')) OPT.wareme=q.get('wareme')==='1'; }
@@ -646,7 +661,7 @@ const ruleText = () => [OPT.flower?'春夏秋冬あり':'', OPT.wareme?'割れ�
 // テスト用：?levels=hard,normal,easy,normal で席ごとの強さを変える
 const AUTO_LEVELS = (new URLSearchParams(location.search).get('levels')||'').split(',').filter(Boolean);
 const lvOf = s => AUTO_LEVELS.length===4 ? AUTO_LEVELS[s] : ((G&&G.level) || OPT.level);
-const STATS = {dbl:0, nagashi:0, seat:[0,1,2,3].map(()=>({win:0,dealin:0,riichi:0,pts:0,rank:0})), hands:0, wins:0, tsumo:0, ron:0, exhaust:0, abort:0, games:0, yaku:{}, errors:[]};
+const STATS = {dbl:0, nagashi:0, seat:[0,1,2,3].map(()=>({win:0,dealin:0,riichi:0,pts:0,rank:0})), hands:0, wins:0, tsumo:0, ron:0, exhaust:0, abort:0, games:0, yaku:{}, errors:[], al:{topN:0, topKept:0, secN:0, secUp:0, lastN:0, lastUp:0, deal:0, hands:0, dealBy:[0,0,0,0], handsBy:[0,0,0,0], riichiBy:[0,0,0,0]}};
 
 
 // ---------- 効果音（Web Audio で合成。音声ファイルは使わない） ----------
@@ -784,6 +799,15 @@ function newGame(length){
        startSeat: Math.floor(Math.random()*4), log:[], over:false, dealtIn:false,
        useFlower: !!OPT.flower, useWareme: !!OPT.wareme, level: OPT.level, hist:[[25000,25000,25000,25000]], histLab:['開始'], bestWin:null};
   $('mode').textContent = (length===1 ? '東風戦' : '半荘戦') + (ruleText() ? '・'+ruleText() : '');
+  if(AUTO && /[?&]al=1/.test(location.search)){
+    // オーラスから始める：席0（ハード）が順位 games%4 になるよう点数を配る（トップと2着は1500点差、ラスは9000点差）
+    const total = length===1 ? 4 : 8, want = STATS.games % 4, pts = [32000, 30500, 22000, 15500];
+    G.round = total-1; G.startSeat = Math.floor(Math.random()*4);
+    const others = [1,2,3].sort(()=>Math.random()-0.5), order = [];
+    let oi=0; for(let r=0;r<4;r++) order[r] = r===want ? 0 : others[oi++];
+    order.forEach((seat,r)=>G.scores[seat]=pts[r]);
+    G.hist=[G.scores.slice()];
+  }
   gameLoop();
 }
 const dealerSeat = () => (G.startSeat + G.round) % 4;
@@ -809,7 +833,7 @@ function setupHand(){
     safe:[new Set(),new Set(),new Set(),new Set()], firstGo:true, firstWinds:[], kanOwners:[],
     reveal:[false,false,false,false], turn:dealerSeat(), last:null, newDisc:null,
     dice:[1+Math.floor(Math.random()*6), 1+Math.floor(Math.random()*6)],
-    flowers:[[],[],[],[]], nuki:0, total:wall.length+14, hiWin:null, dealAnim:true
+    flowers:[[],[],[],[]], nuki:0, total:wall.length+14, hiWin:null, dealAnim:true, dealStart:0
   });
   const d = dealerSeat();
   // 割れ目：サイコロの目の数だけ親から反時計回り（打つ順）に数えた席
@@ -880,11 +904,22 @@ function resumeGame(o){
   if(G.over){ showFinal(); return; }
   gameLoop();
 }
+function autoTag(){
+  if(AUTO) return;
+  const e=document.createElement('div'); e.className='autotag'; e.textContent='自動和了';
+  e.style.left=SHOUT_POS[0][0]+'px'; e.style.top=(SHOUT_POS[0][1]-90)+'px';
+  $('shouts').appendChild(e); setTimeout(()=>e.remove(),1400);
+}
 function waitOrTap(ms){
   return new Promise(r=>{ const t=handToken;
-    const done=()=>{ clearTimeout(id); removeEventListener('pointerdown',done,true); removeEventListener('keydown',done,true);
+    const done=e=>{
+      if(e && !(e.target && e.target.closest && e.target.closest('#menu,.mb,#yakuModal'))){
+        e.stopPropagation(); e.preventDefault();
+        if(e.type==='pointerdown'){ const sw=ev=>{ ev.stopPropagation(); ev.preventDefault(); }; addEventListener('click',sw,{capture:true,once:true}); setTimeout(()=>removeEventListener('click',sw,true),700); }
+      }
+      clearTimeout(id); removeEventListener('pointerdown',done,true); removeEventListener('keydown',done,true);
       document.querySelectorAll('.banner').forEach(b=>b.remove()); if(t===handToken) r(); };
-    const id=setTimeout(done,ms); addEventListener('pointerdown',done,true); addEventListener('keydown',done,true); });
+    const id=setTimeout(()=>done(),ms); addEventListener('pointerdown',done,true); addEventListener('keydown',done,true); });
 }
 function roundBanner(){
   const total = G.length===1 ? 4 : 8;
@@ -902,6 +937,8 @@ async function gameLoop(){
   const token = ++handToken;
   while(true){
     saveGame();
+    if(AUTO && G.round===(G.length===1?4:8)-1 && !G.alRank){ const sc=G.scores; G.alRank=[0,1,2,3].map(q=>rankOf(sc,q)); }
+    if(AUTO && G.alRank){ STATS.al.hands++; STATS.al.handsBy[G.alRank[0]]++; }
     setupHand();
     riichiMode=false; pending=null;
     log(`── ${ROUND_NAMES[roundWind()]}${KANJI[G.round%4]}局 ${G.honba}本場（親：${NAMES[dealerSeat()]}）`);
@@ -960,6 +997,7 @@ async function playHand(token){
     if(resp.ron) return {type:'ron', seats:resp.ron, seat:resp.ron[0], from:cur, winId:tile};
     if(act.riichi){
       G.riichi[cur]=true; G.scores[cur]-=1000; G.kyotaku++; G.ippatsu[cur]=true;
+      if(AUTO && G.alRank && cur===0) STATS.al.riichiBy[G.alRank[0]]++;
       render();
       if(G.riichi.every(x=>x)) return {type:'abort', reason:'四家立直'};
     }
@@ -1074,7 +1112,7 @@ async function selfDecision(s, ctx){
   if(isHuman(s)){
     // 立直中で何もできないなら自動ツモ切り
     if(G.riichi[0] && !o.tsumo && !o.kans.length){ await sleep(speed(450)); return {type:'discard', id:G.drawn[0]}; }
-    if(G.riichi[0] && o.tsumo && OPT.autoWin){ await sleep(speed(350)); return {type:'tsumo'}; }
+    if(G.riichi[0] && o.tsumo && OPT.autoWin){ autoTag(); await sleep(speed(500)); return {type:'tsumo'}; }
     const a = await waitHuman('self', o);
     if(G.riichi[0] && o.tsumo && a.type==='discard') G.riichiFuriten[0]=true;   // 立直後のツモ見逃しはフリテン
     return a;
@@ -1116,7 +1154,9 @@ async function selfDecision(s, ctx){
       if(st.allLast && (st.rank===0 || (st.rank===1 && st.diffTop<=2000))){   // トップ目・僅差の2着は黙って和了る
         const rest = G.hands[s].slice(); rest.splice(rest.findIndex(id=>(id>>2)===best.k),1);
         const w = waits(counts(rest), G.melds[s].length);
-        if(w.some(k=>scoreWin({...winContext(s, k*4+3, false), concealed:rest.concat(k*4+3), riichi:false, doubleRiichi:false, ippatsu:false}))) doRiichi=false;
+        const enough = k=>{ const r=scoreWin({...winContext(s, k*4+3, false), concealed:rest.concat(k*4+3), riichi:false, doubleRiichi:false, ippatsu:false});
+          return r && (st.rank===0 || payment(r.base, s===dealerSeat(), false).total >= st.diffTop); };   // 2着は黙聴で逆転に届く手だけ
+        if(w.some(enough)) doRiichi=false;
       }
     }
     if(lvOf(s)==='easy' && Math.random()<0.3) doRiichi=false;
@@ -1130,9 +1170,10 @@ async function selfDecision(s, ctx){
 
 // 点数状況：順位・オーラスか・トップとの差
 function standing(s){
+  if(NOST) return {rank:1, allLast:false, diffTop:0};
   const total = G.length===1 ? 4 : 8;
   const rank = rankOf(G.scores, s);
-  return {rank, allLast: G.round>=total-1, diffTop: Math.max(...G.scores)-G.scores[s]};
+  return {rank, allLast: G.round>=total-1, diffTop: Math.max(...G.scores)-G.scores[s], wTop: TUNE.has('tw') ? +TUNE.get('tw') : undefined};
 }
 function sameSuitMelds(o){
   const su = G.melds[o].map(m=>m.tiles[0]>>2).filter(k=>k<27).map(k=>Math.floor(k/9));
@@ -1190,7 +1231,7 @@ async function chankanCheck(s, id){
   }
   if(human){
     sfx('alert');
-    const a = (G.riichi[0] && OPT.autoWin) ? {type:'ron'} : await waitHuman('call', {ron:human.r, pon:null, kan:null, chi:[], tile:id});
+    const a = (G.riichi[0] && OPT.autoWin) ? (autoTag(), {type:'ron'}) : await waitHuman('call', {ron:human.r, pon:null, kan:null, chi:[], tile:id});
     if(a.type==='ron') seats.push(0);
     else { G.tempFuriten[0]=true; if(G.riichi[0]) G.riichiFuriten[0]=true; }
   }
@@ -1242,7 +1283,7 @@ async function collectResponses(from, tile){
     const opt = {ron: humanRon?humanRon.r:null, pon:null, kan:null, chi:[], tile};
     if(humanCall && OPT.naki){ opt.pon=humanCall.pon; opt.kan=humanCall.kan; opt.chi=humanCall.chi; }
     sfx('alert');
-    humanAns = (humanRon && G.riichi[0] && OPT.autoWin) ? {type:'ron'} : await waitHuman('call', opt);
+    humanAns = (humanRon && G.riichi[0] && OPT.autoWin) ? (autoTag(), {type:'ron'}) : await waitHuman('call', opt);
     if(humanRon && humanAns.type!=='ron'){ G.tempFuriten[0]=true; if(G.riichi[0]) G.riichiFuriten[0]=true; }
   }
   const ronSeats = cpuRonSeats.concat(humanAns && humanAns.type==='ron' ? [0] : [])
@@ -1307,7 +1348,7 @@ function aiCall(c, tile, from){
     const nd = allTiles.concat(tile).filter(id=>doraK.has(id>>2) || isRed(id)).length;
     if(nd===0 && !honitsuOK) return null;
   }
-  const loosen = (st.allLast && st.rank===0) ? 1 : 0;   // オーラスのトップ目は早く局を終わらせたい
+  const loosen = (st.allLast && st.rank===0 && !TUNE.has('nl')) ? 1 : 0;   // オーラスのトップ目は早く局を終わらせたい
   if(isMenzen(s) && before>(lvl==='hard' && (honitsuOK||tanyaoOK) ? 3 : 2)+loosen) return null;
   if(riichiOn && before>=2) return null;
   if(c.pon){ const a=afterShanten(c.pon); if(a<before) return {type:'pon', ids:c.pon, calledK:k}; }
@@ -1338,18 +1379,28 @@ function applyCall(s, from, tile, c){
 }
 
 // ---------- 人の操作 ----------
-const CALL_LIMIT = 10000;
+// 鳴きの持ち時間（秒）。未設定なら「くわしい」ヒントのときは時間なし、それ以外は10秒
+const callLimit = () => OPT.callLimit!=null ? OPT.callLimit : (OPT.hint===2 ? 0 : 10);
 function waitHuman(kind, opt){
   return new Promise(resolve => {
     pending = {kind, opt, resolve}; riichiMode=false;
-    if(kind==='call' && !opt.ron && !AUTO){
-      const me = pending; me.deadline = Date.now()+CALL_LIMIT;
-      setTimeout(()=>{ if(pending===me) answer({type:'skip'}); }, CALL_LIMIT);
-    }
+    const L = callLimit()*1000;
+    if(kind==='call' && !opt.ron && !AUTO && L){ pending.limit=L; pending.remain=L; }
     render();
   });
 }
-function answer(a){ if(!pending) return; const p=pending; pending=null; riichiMode=false; selId=null; p.resolve(a); render(); }
+// 役一覧・メニュー・記録を開いている間と、画面を離れている間は止まる
+let callTick = performance.now();
+setInterval(()=>{
+  const now=performance.now(), dt=now-callTick; callTick=now;
+  const pp=pending; if(!pp || !pp.limit) return;
+  const paused = document.hidden || $('yakuModal').classList.contains('show') || $('menu').classList.contains('show');
+  if(!paused) pp.remain -= dt;
+  const bar=document.querySelector('#acts .ctime');
+  if(bar){ bar.style.transform=`scaleX(${Math.max(0,pp.remain/pp.limit)})`; bar.classList.toggle('hurry', pp.remain<3000); }
+  if(pp.remain<=0 && pending===pp) answer({type:'skip'});
+}, 100);
+function answer(a){ if(!pending) return; const p=pending; if(p.limit && !OPT.callTipSeen){ OPT.callTipSeen=true; saveOpt(); } pending=null; riichiMode=false; selId=null; p.resolve(a); render(); }
 
 let selId = null;
 const TOUCH = matchMedia('(hover: none)').matches;
@@ -1395,8 +1446,11 @@ function renderActs(){
     if(o.kan) h+=`<button class="ab call" data-a="kan">カン</button>`;
     if(o.pon) h+=`<button class="ab call" data-a="pon">ポン</button>`;
     o.chi.forEach((c,i)=>{ h+=`<button class="ab call" data-a="chi" data-i="${i}">チー${o.chi.length>1?sortIds([...c.ids,o.tile]).map(x=>`<img src="tiles/${tileFile(x)}.svg">`).join(''):''}</button>`; });
-    h+=`<button class="ab skip" data-a="skip">スキップ${pending.deadline?`<span class="ctime" style="animation-duration:${Math.max(0,pending.deadline-Date.now())}ms"></span>`:''}</button>`;
-    if(OPT.hint && (o.pon||o.chi.length||o.kan) && !o.ron && !callHasYakuRoute(o.tile)) h+=`<div class="callwarn">鳴くと役がなくなるかも（役牌・断幺九・混一色の形でない）</div>`;
+    h+=`<button class="ab skip" data-a="skip">スキップ${pending.limit?`<span class="ctime" style="transform:scaleX(${Math.max(0,pending.remain/pending.limit)})"></span>`:''}</button>`;
+    let cw='';
+    if(pending.limit && !OPT.callTipSeen) cw+=`<div style="color:#bda57a">${LAY.mode==='land'?callLimit()+'秒で自動スキップ':callLimit()+'秒たつと自動でスキップします（メニューで変えられます）'}</div>`;
+    if(OPT.hint && (o.pon||o.chi.length||o.kan) && !o.ron && !callHasYakuRoute(o.tile)) cw+=`<div>${LAY.mode==='land'?'鳴くと役なしかも':'鳴くと役がなくなるかも（役牌・断幺九・混一色の形でない）'}</div>`;
+    if(cw) h+=`<div class="callwarn">${cw}</div>`;
   }
   el.innerHTML=h;
   if(!TOUCH) el.querySelectorAll('button').forEach(b=>{ const kk={tsumo:'W',ron:'W',riichi:'R',pon:'P',chi:'C',kan:'K',skip:'S',cancelRiichi:'Esc'}[b.dataset.a]; if(kk) b.insertAdjacentHTML('beforeend',`<kbd>${kk}</kbd>`); });
@@ -1460,11 +1514,11 @@ async function settle(res){
       const pos = LAY.mode==='desk' ? PLATE_POS : PLATE_POS_C;
       for(let q=0;q<4;q++){
         const e=document.createElement('div'); e.className='tplab '+(ten[q]?'on':''); e.textContent=ten[q]?'聴牌':'不聴';
-        e.style.left=pos[q][0]+'px'; e.style.top=(pos[q][1]-70)+'px'; e.style.animationDelay=(q*0.25)+'s';
+        e.style.left=pos[q][0]+'px'; e.style.top=(pos[q][1]-70)+'px'; e.style.animationDelay=(q*speed(250)/1000)+'s';
         $('shouts').appendChild(e); setTimeout(()=>e.remove(), 2600);
       }
     }
-    await sleep(speed(nagashi.length?1300:1500));
+    await sleep(AUTO ? speed(800) : Math.max(nagashi.length ? speed(1300) : 0, speed(250)*3+700));
     if(nagashi.length) onShow = ()=>voice(nagashi[0],'win');
     html = `<div class="card">${nagashi.length?`<img class="por" src="${charImg(SEATCHAR[nagashi[0]])}" alt="" onerror="this.remove()"><h2>流し満貫</h2><div class="who">${nagashi.map(w=>NAMES[w]+(w===d?'（親）':'')).join('・')}　満貫（${nagashi.includes(d)?'4000点オール':'2000・4000点'}）</div>`:'<h2>流局</h2>'}
       <div class="tenpai">${[0,1,2,3].map(s=>`<div class="r"><span class="nm">${NAMES[s]}</span><b style="width:70px;color:${ten[s]?'#7fe0a4':'#999'}">${ten[s]?'聴牌':'不聴'}</b>
@@ -1507,7 +1561,7 @@ function winOne(res, s, i, n, d){
         tenhou:G.firstGo&&s===d&&G.disc[s].length===0, chiihou:G.firstGo&&s!==d&&G.disc[s].length===0})
     : winContext(s, res.winId, false, {houtei:G.live.length===0&&!res.chankan, chankan:!!res.chankan});
   const r = scoreWin(ctx);
-  STATS.wins++; STATS[tsumo?'tsumo':'ron']++; STATS.seat[s].win++; if(!tsumo) STATS.seat[res.from].dealin++; for(const y of r.yaku) STATS.yaku[y.name]=(STATS.yaku[y.name]||0)+1;
+  STATS.wins++; STATS[tsumo?'tsumo':'ron']++; STATS.seat[s].win++; if(!tsumo){ STATS.seat[res.from].dealin++; if(G.alRank && res.from===0){ STATS.al.deal++; STATS.al.dealBy[G.alRank[0]]++; } } for(const y of r.yaku) STATS.yaku[y.name]=(STATS.yaku[y.name]||0)+1;
   log(`${NAMES[s]}：${tsumo?'ツモ':'ロン'}${tsumo?'':'（放銃 '+NAMES[res.from]+'）'}`);
   const isD = s===d, pay = payment(r.base, isD, tsumo), hb = i===0 ? G.honba : 0;
   let gain=0;
@@ -1559,7 +1613,7 @@ function winOne(res, s, i, n, d){
     <div class="tot" style="animation-delay:${(totDelay+0.1).toFixed(2)}s">${r.yakuman?'':`${r.fu}符 ${r.han}翻　`}${!big&&r.limit?r.limit+'　':''}${ptsText}</div>
     ${deltaHtml(before)}</div></div>
     <div class="foot sticky"><button class="go" id="next">次へ</button></div></div>`;
-  if(s===0){ const v=r.limit||`${r.han}翻`; const pts=G.scores[0]-before[0]; if(!G.bestWinPts || pts>G.bestWinPts){ G.bestWinPts=pts; G.bestWin=`${v}（+${pts.toLocaleString()}点）`; } }
+  if(s===0){ const v=r.limit||`${r.han}翻`; const pts=G.scores[0]-before[0]; if(!G.bestWinPts || pts>G.bestWinPts){ G.bestWinPts=pts; G.bestWin=`${v} +${pts.toLocaleString()}点`; } }
   return {html, onShow:()=>voice(s,'win')};
 }
 
@@ -1622,24 +1676,29 @@ function showModal(html, onShow){
 }
 
 const LINE_COL = ['#ffd257','#7fd0ff','#ff8fb0','#a8e07f'];
-function histSvg(){
+function histSvg(W, Ht){
   const H = G.hist && G.hist.length>1 ? G.hist : null; if(!H) return '';
+  W = Math.max(220, Math.round(W||340)); Ht = Ht||110;
   const L = G.histLab && G.histLab.length===H.length ? G.histLab : H.map((_,i)=>i?String(i):'開始');
-  const W=360, Ht=130, l=8, r=52, t=8, b=22, all=[].concat(...H), mx=Math.max(...all, 30000), mn=Math.min(...all, 20000);
+  const l=6, r=46, t=8, b=18, all=[].concat(...H), mx=Math.max(...all, 30000), mn=Math.min(...all, 20000);
   const X=i=>l+i*(W-l-r)/(H.length-1), Y=v=>t+(mx-v)/(mx-mn||1)*(Ht-t-b);
-  const lines=[3,2,1,0].map(q=>`<polyline fill="none" stroke="${LINE_COL[q]}" stroke-width="${q===0?3.5:2}" stroke-linejoin="round" vector-effect="non-scaling-stroke" points="${H.map((row,i)=>X(i).toFixed(1)+','+Y(row[q]).toFixed(1)).join(' ')}"/>`).join('');
-  const step = Math.ceil(H.length/8);
-  const xl = L.map((s2,i)=> (i%step===0 || i===H.length-1) ? `<text x="${X(i)}" y="${Ht-6}" text-anchor="middle">${s2}</text>` : '').join('');
+  const lines=[3,2,1,0].map(q=>`<polyline fill="none" stroke="${LINE_COL[q]}" stroke-width="${q===0?3.5:2}" stroke-linejoin="round" points="${H.map((row,i)=>X(i).toFixed(1)+','+Y(row[q]).toFixed(1)).join(' ')}"/>`).join('');
+  const step = Math.ceil(H.length/Math.max(3, Math.floor((W-l-r)/44)));
+  const xl = L.map((s2,i)=> (i%step===0 || i===H.length-1) ? `<text x="${X(i)}" y="${Ht-4}" text-anchor="${i===0?'start':i===H.length-1?'end':'middle'}">${s2}</text>` : '').join('');
   const ends = [0,1,2,3].map(q=>({q, v:H[H.length-1][q]})).sort((a2,b2)=>b2.v-a2.v);
-  let lastY=-99; const el = ends.map(e=>{ let y=Y(e.v)+4; if(y-lastY<11) y=lastY+11; lastY=y; return `<text x="${W-r+6}" y="${y}" fill="${LINE_COL[e.q]}">${(e.v/1000).toFixed(1)}k</text>`; }).join('');
+  let lastY=-99; const el = ends.map(e=>{ let y=Y(e.v)+4; if(y-lastY<13) y=lastY+13; lastY=y; return `<text x="${W-r+5}" y="${y}" fill="${LINE_COL[e.q]}" font-weight="700">${(e.v/1000).toFixed(1)}k</text>`; }).join('');
   const topAt = H.findIndex((row,i)=>i>0 && row[0]===Math.max(...row) && H[i-1][0]!==Math.max(...H[i-1]));
   const dot = topAt>0 ? `<circle cx="${X(topAt)}" cy="${Y(H[topAt][0])}" r="5" fill="#ffd257" stroke="#2a1b10" stroke-width="2"/>` : '';
-  const base=`<line x1="${l}" x2="${W-r}" y1="${Y(25000)}" y2="${Y(25000)}" stroke="rgba(255,255,255,.2)" stroke-dasharray="4 4"/><text x="${l+2}" y="${Y(25000)-3}" class="b">25,000</text>`;
-  return `<div class="hist"><svg viewBox="0 0 ${W} ${Ht}" width="100%">${base}${lines}${dot}${xl}${el}</svg>
-    <div class="hl">${[0,1,2,3].map(q=>`<span><i style="background:${LINE_COL[q]}"></i>${NAMES[q]}</span>`).join('')}${dot?'<span>● トップに立った局</span>':''}</div></div>`;
+  const base=`<line x1="${l}" x2="${W-r}" y1="${Y(25000)}" y2="${Y(25000)}" stroke="rgba(255,255,255,.22)" stroke-dasharray="4 4"/>${(()=>{ const yb=Y(25000), endYs=H[H.length-1].map(v=>Y(v)), near=(y)=>endYs.some(e=>Math.abs(e-(y-4))<9);
+    const y = !near(yb-4) ? yb-4 : !near(yb+13) ? yb+13 : null;
+    return y==null ? '' : `<text x="${(W-r)*0.55}" y="${y}" text-anchor="middle" class="b">25,000</text>`; })()}`;
+  const cpt = document.body.classList.contains('compact');
+  return `<svg viewBox="0 0 ${W} ${Ht}" width="${W}" height="${Ht}">${base}${lines}${dot}${xl}${el}</svg>
+    <div class="hl">${[0,1,2,3].map(q=>`<span><i style="background:${LINE_COL[q]}"></i>${cpt?(q===0?'あなた':SHORT[SEATCHAR[q]]):NAMES[q]}</span>`).join('')}${dot?'<span><b style="color:#ffd257">●</b> トップに立った局</span>':''}</div>`;
 }
 function showFinal(){
   clearSave();
+  if(AUTO && G.alRank){ const f=rankOf(G.scores,0), r0=G.alRank[0]; if(r0===0){ STATS.al.topN++; if(f===0) STATS.al.topKept++; } if(r0===1){ STATS.al.secN++; if(f===0) STATS.al.secUp++; } if(r0===3){ STATS.al.lastN++; if(f<3) STATS.al.lastUp++; } }
   if(AUTO){ const ord=[0,1,2,3].sort((a,b)=>G.scores[b]-G.scores[a]); ord.forEach((p,i)=>{STATS.seat[p].rank+=i+1; STATS.seat[p].pts+=G.scores[p];}); STATS.games++; if(STATS.games<(+new URLSearchParams(location.search).get('games')||20)) setTimeout(()=>newGame(2),0); else document.title='DONE'; return; }
   // 供託はトップへ
   const order=[0,1,2,3].sort((a,b)=>G.scores[b]-G.scores[a] || ((a-G.startSeat+4)%4)-((b-G.startSeat+4)%4));
@@ -1663,9 +1722,9 @@ function showFinal(){
     <div class="fin"><img class="big" src="${charImg(SEATCHAR[who], true)}" alt="" onerror="this.remove()">
     <div class="rt"><div class="rank">${order.map((s,i)=>`<b>${i+1}位</b><span>${NAMES[s]}</span><b style="text-align:right">${G.scores[s].toLocaleString()}</b>`).join('')}</div>
     <div class="who">${top?CHARS[SEATCHAR[0]].name+'「おめでとう！」':'あなたは '+(myRank+1)+'位でした'}</div>
-    ${got}<div class="hx">${histSvg()}${G.bestWin?`<div class="hl2">この対局の最大の和了：${G.bestWin}</div>`:''}${G.dealtIn?'':'<div class="hl2">放銃 0回！</div>'}</div></div></div>
+    ${got}<div class="hx">${G.hist&&G.hist.length>1?'<div class="hist" id="histBox"></div>':''}${G.bestWin?`<div class="hl2">最大の和了：${G.bestWin}</div>`:''}${G.dealtIn?'':'<div class="hl2">放銃 0回！</div>'}</div></div></div>
     <div class="foot sticky"><button class="go" id="again">もう一回</button><button class="go" id="recBtn" style="background:linear-gradient(#4a3420,#2a1c10)">記録を見る</button></div></div>`;
-  const m=$('modal'); m.innerHTML=html; m.classList.add('show'); markOverflow(m.firstElementChild);
+  const m=$('modal'); m.innerHTML=html; m.classList.add('show'); { const hb=$('histBox'); if(hb) hb.innerHTML = histSvg(hb.clientWidth-16, innerHeight<520?72:110); } markOverflow(m.firstElementChild);
   if(top) voice(0,'top');
   $('again').onclick=()=>{ m.classList.remove('show'); showStart(); };
   $('recBtn').onclick=()=>showRecord();
@@ -1866,7 +1925,9 @@ function renderHand(){
   if(selId!=null && !hand.includes(selId)) selId=null;
   const doraK = new Set(G.doraInd.map(i=>MJ.doraOf(i>>2)));
   const riichers = [1,2,3].filter(q=>G.riichi[q]);
-  const deal = G.dealAnim && !AUTO; if(deal) setTimeout(()=>{ if(G) G.dealAnim=false; }, 700);
+  if(G.dealAnim && !AUTO && !G.dealStart) G.dealStart = performance.now();
+  const dealEl = G.dealStart ? performance.now()-G.dealStart : 1e9;
+  const deal = G.dealAnim && dealEl < 900; if(!deal) G.dealAnim=false;
   const slide = drawn!=null && drawn!==LAST_DRAWN; LAST_DRAWN = drawn;
   let order = 0;
   const rec = recommend();
@@ -1876,7 +1937,7 @@ function renderHand(){
     const marks = (OPT.hint && (doraK.has(id>>2) || isRed(id)) ? '<i class="dm"></i>' : '')
       + (OPT.hint && riichers.length && riichers.every(q=>G.safe[q].has(id>>2)) ? '<i class="sm" title="リーチの人に通る牌（現物）"></i>' : '')
       + (TOUCH && selId===id && ok ? `<span class="selTip ${base.indexOf(id)>=0&&base.indexOf(id)<2?'l':(base.indexOf(id)<0||base.indexOf(id)>=base.length-2)?'r':''}">もう一度で捨てる</span>` : '');
-    const anim = deal ? ` deal" style="animation-delay:${order*35}ms;` : (slide && id===drawn ? ' slide" style="' : '" style="');
+    const anim = deal ? ` deal" style="animation-delay:${Math.round(order*35-dealEl)}ms;` : (slide && id===drawn ? ' slide" style="' : '" style="');
     order++;
     h+=`<div class="${cls}${anim}left:${x}px;width:${W}px;height:${H}px" data-id="${id}">${img(id)}${marks}</div>`;
     x+=W*STEP;
@@ -1928,14 +1989,15 @@ function renderHint(hoverId){
   if(OPT.hint && riichiMode && pending && pending.kind==='self'){
     const {rows, best} = riichiTable();
     const html = `<b style="color:#ffd257">リーチ：切る牌を選んでください</b><table class="rtab">${rows.map(r=>`<tr class="${best&&r.k===best.k?'best':''}"><td><img src="tiles/${kindFile(r.k)}.svg"></td><td>→ 待ち ${r.w.map(t=>`<img src="tiles/${kindFile(t)}.svg">`).join('')}</td><td>残り${r.left}枚</td><td>${r.furi?'<b style="color:#ff8a80">フリテン</b>':best&&r.k===best.k?'<b style="color:#7fe0a4">おすすめ</b>':''}</td></tr>`).join('')}</table>`;
-    $('hint').innerHTML=html; $('mhint').innerHTML=html; return;
+    $('hint').innerHTML=html; $('mhint').innerHTML=html; fixLandLog(); return;
   }
   if(hoverId==null && TOUCH && selId!=null && pending && pending.kind==='self') hoverId=selId;
-  const el={ set innerHTML(v){ $('hint').innerHTML=v; $('mhint').innerHTML=v; } };
+  const el={ set innerHTML(v){ $('hint').innerHTML=v; $('mhint').innerHTML=v; fixLandLog(); } };
   if(!OPT.hint){ el.innerHTML='<span style="color:#8a7a5c">ヒントは非表示です</span>'; return; }
   const h=G.hands[0], mc=G.melds[0].length;
   const tiles = (hoverId!=null && pending && pending.kind==='self') ? h.filter(id=>id!==hoverId) : (h.length%3===1 ? h : null);
-  if(!tiles){ el.innerHTML = `<span style="color:#bda57a">${TOUCH?'牌を1回タップで選ぶと、切ったときの形が出ます（もう1回で捨てる）':'牌にマウスを乗せると、それを切ったときの形が出ます'}</span>`; return; }
+  if(!tiles){ const rc=recommend(); if(rc){ el.innerHTML = `<span style="color:#7fe0a4">おすすめ：<b>${kindName(rc.k)}</b> を切る（${rc.sh===0?'聴牌':rc.sh+'向聴'}・有効牌 ${rc.uk}枚）</span><br><span style="color:#bda57a">${TOUCH?'牌をタップすると、切ったときの形が出ます':'牌にマウスを乗せると、切ったときの形が出ます'}</span>`; return; }
+    el.innerHTML = `<span style="color:#bda57a">${TOUCH?'牌を1回タップで選ぶと、切ったときの形が出ます（もう1回で捨てる）':'牌にマウスを乗せると、それを切ったときの形が出ます'}</span>`; return; }
   const c=counts(tiles); const sh=shanten(c, mc);
   const head = hoverId!=null ? `<b>${kindName(hoverId>>2)}</b> を切ると：` : '今の手：';
   const rec = recommend();
@@ -1974,8 +2036,16 @@ function renderLastDiscards(){
   $('lastd').innerHTML = '<span class="lt">直前の捨て牌</span>' + [0,1,2,3].map(s=>{ const d=G.disc[s][G.disc[s].length-1];
     return `<span class="ld ${G.last&&G.last.seat===s?'now':''}">${faceHtml(SEATCHAR[s])}${d?`<img src="tiles/${tileFile(d.id)}.svg" alt="">`:'<i>—</i>'}</span>`; }).join('');
 }
+// 横持ち：ヒントが長いときはログを隠して重ならないように
+function fixLandLog(){
+  const pl=$('plog'); if(!pl) return;
+  if(LAY.mode!=='land'){ pl.style.visibility=''; return; }
+  pl.style.visibility='';
+  const a=$('mhint').getBoundingClientRect(), b=pl.getBoundingClientRect();
+  if(b.height && a.bottom > b.top-2) pl.style.visibility='hidden';
+}
 function renderLog(){ $('log').innerHTML = G.log.slice().reverse().map(t=>`<div>${t}</div>`).join('');
-  $('plog').innerHTML = G.log.filter(t=>!t.startsWith('──')).slice(-3).reverse().map(t=>`<div>${t}</div>`).join(''); }
+  $('plog').innerHTML = G.log.filter(t=>!t.startsWith('──')).slice(-3).reverse().map(t=>`<div>${t}</div>`).join(''); fixLandLog(); }
 
 const SHOUT_POS = [[450,700],[700,450],[450,200],[200,450]];
 const PLATE_POS = [[675,625],[625,225],[225,275],[275,675]];
@@ -2001,6 +2071,7 @@ function updateButtons(){
     ['hint', `ヒント：${['なし','ふつう','くわしい'][OPT.hint]}`, OPT.hint===2?'おすすめ・有効牌':'待ち・ドラ印', OPT.hint===2],
     ['speed', `速さ：${OPT.fast?'はやい':'ふつう'}`, 'CPUの打牌', OPT.fast],
     ['autowin', `自動和了：${OPT.autoWin?'入':'切'}`, 'リーチ後のロン・ツモ', OPT.autoWin],
+    ['calllimit', `鳴きの持ち時間：${callLimit()?callLimit()+'秒':'なし'}`, '過ぎたらスキップ（役一覧などを見ている間は止まる）', callLimit()!==10],
     ['level', `強さ：${LEVELS[OPT.level]}`, (G&&G.level&&G.level!==OPT.level)?'次の対局から':'CPUの強さ', OPT.level!=='normal'],
     ['sound', `効果音：${OPT.sound?'あり':'なし'}`, '牌の音', !OPT.sound],
     ['voice', `声：${OPT.voice?'あり':'なし'}`, 'キャラの発声', !OPT.voice],
@@ -2027,6 +2098,7 @@ document.addEventListener('click', e=>{
   const b = e.target.closest('[data-act]'); if(!b) return;
   const a = b.dataset.act;
   if(a==='tsumogiri') tsumogiri();
+  else if(a==='calllimit'){ const L=[0,10,20]; OPT.callLimit=L[(L.indexOf(callLimit())+1)%L.length]; updateButtons(); sfx('click'); }
   else if(a==='autowin'){ OPT.autoWin=!OPT.autoWin; updateButtons(); sfx('click'); }
   else if(a==='sound'){ OPT.sound=!OPT.sound; updateButtons(); sfx('click'); }
   else if(a==='yaku') showYaku();
@@ -2083,6 +2155,8 @@ function fit(){
   const vw=innerWidth, vh=innerHeight;
   const compact = vw < vh || Math.min(vw, vh) < 600;
   document.body.classList.toggle('compact', compact);
+  document.body.classList.toggle('lay-land', compact && vw >= vh);
+  document.body.classList.toggle('lay-port', compact && vw < vh);
   const st=$('stage'), hand=$('hand'), acts=$('acts'), mini=$('mini'), mh=$('mhint'), ui=$('ui');
   const put = (el, css) => { el.removeAttribute('style'); Object.assign(el.style, css); };
   let s, W, H;
@@ -2135,11 +2209,11 @@ function fit(){
     const handEnd = (20 + HW*(14*STEP+0.35))*s + 10;
     put(acts, {left:handEnd+'px', right:'6px', bottom:'6px', justifyContent:'flex-end', alignItems:'flex-end'});
     placeInfo(54, 54+76, rx+'px', '8px', 'land');
-    put(mh, {left:(rx+4)+'px', right:'8px', top:'136px'});
     if($('lastd').parentNode!==ui) ui.appendChild($('lastd'));
-    put($('lastd'), {position:'fixed', left:rx+'px', right:'8px', bottom:(ab+2)+'px'});
+    put($('lastd'), {position:'fixed', left:rx+'px', right:'8px', top:'134px'});
+    put(mh, {left:(rx+4)+'px', right:'8px', top:'186px'});
     if($('plog').parentNode!==ui) ui.appendChild($('plog'));
-    put($('plog'), {left:(rx+4)+'px', right:'8px', bottom:(ab+52)+'px'});
+    put($('plog'), {left:(rx+4)+'px', right:'8px', bottom:(ab+4)+'px'});
     $('plog').classList.add('one');
   }
   if(!compact) put($('table'), {});
