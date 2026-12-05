@@ -38,10 +38,11 @@ img{-webkit-user-drag:none;user-drag:none}
 .stick{position:absolute;left:400px;top:561px;width:100px;height:8px;border-radius:5px;background:linear-gradient(#fff,#ddd);box-shadow:0 1px 2px #000}
 .stick::after{content:"";position:absolute;left:46px;top:1.5px;width:6px;height:6px;border-radius:50%;background:#c0272d}
 .stand{position:absolute;width:30px;height:44px;border-radius:4px 4px 3px 3px;
-  background:linear-gradient(#fbf6ea 0,#e8dcc2 24px,#b06a32 24px,#8a4c1e 100%);box-shadow:0 3px 3px rgba(0,0,0,.55),inset 0 1px 0 #fff}
+  background:linear-gradient(#fbf6ea 0,#e8dcc2 24px,var(--bk1,#b06a32) 24px,var(--bk2,#8a4c1e) 100%);box-shadow:0 3px 3px rgba(0,0,0,.55),inset 0 1px 0 #fff}
 .stack{position:absolute;width:26px;border-radius:3px;box-shadow:0 2px 2px rgba(0,0,0,.5)}
-.stack.s2{height:40px;background:linear-gradient(#b8733a 0 26px,#f1e6cf 26px 31px,#9a5a28 31px 34px,#f1e6cf 34px 40px)}
-.stack.s1{height:34px;background:linear-gradient(#b8733a 0 26px,#f1e6cf 26px 34px)}
+.stack.s2{height:40px;background:linear-gradient(var(--bk3,#b8733a) 0 26px,#f1e6cf 26px 31px,var(--bk4,#9a5a28) 31px 34px,#f1e6cf 34px 40px)}
+.stack.s1{height:34px;background:linear-gradient(var(--bk3,#b8733a) 0 26px,#f1e6cf 26px 34px)}
+img[src$="back.svg"]{filter:var(--bkf,none)}
 .stack img{position:absolute;left:0;top:-4px;width:26px;height:35px}
 
 /* 中央の表示 */
@@ -68,6 +69,49 @@ img{-webkit-user-drag:none;user-drag:none}
 .shout{position:absolute;transform:translate(-50%,-50%);font-size:46px;font-weight:900;color:#fff;letter-spacing:.08em;
   text-shadow:0 0 6px #000,0 0 14px #c0272d,0 3px 0 #6b0f15;pointer-events:none;animation:shout 1.1s ease-out forwards;z-index:50}
 @keyframes shout{0%{transform:translate(-50%,-50%) scale(.4);opacity:0}15%{transform:translate(-50%,-50%) scale(1.15);opacity:1}30%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0}}
+
+/* キャラ */
+.face{position:relative;display:inline-block;width:30px;height:30px;border-radius:50%;overflow:hidden;background:#efe4cc;flex:none;box-shadow:0 0 0 2px rgba(217,180,106,.55),0 1px 2px #000}
+.face img{position:absolute;width:230.8%;left:-65.4%;top:-26.9%;max-width:none}
+.sr .nm{display:flex;align-items:center;gap:7px;min-width:0}
+.sr .nm .tx{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cutin{position:absolute;width:280px;height:420px;pointer-events:none;z-index:45;transform:translate(-50%,-50%);animation:cutin 1.5s ease-out forwards;filter:drop-shadow(0 6px 12px rgba(0,0,0,.7))}
+@keyframes cutin{0%{opacity:0;transform:translate(-50%,-42%) scale(.92)}14%{opacity:1;transform:translate(-50%,-50%) scale(1)}78%{opacity:1}100%{opacity:0;transform:translate(-50%,-52%)}}
+.card{position:relative}
+.card .por{float:right;height:clamp(110px,20vh,170px);margin:-6px -6px 0 6px;pointer-events:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.6))}
+.fin{display:flex;align-items:center;gap:16px;justify-content:center}
+.fin .big{height:clamp(200px,44vh,420px);flex:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.7));animation:pop .6s ease-out}
+@keyframes pop{0%{transform:scale(.7) translateY(30px);opacity:0}70%{transform:scale(1.04)}100%{transform:none;opacity:1}}
+.fin .rt{flex:1;min-width:0;max-width:440px}
+@media (max-width:640px){.fin{flex-direction:column;gap:6px}.fin .big{height:clamp(160px,30vh,260px)}.fin .rt{width:100%}}
+.newgot{margin:10px auto 0;max-width:520px;padding:8px 12px;border-radius:10px;background:rgba(255,210,87,.1);border:1px solid rgba(255,210,87,.4);font-size:15px;color:#ffe9a8;text-align:left;line-height:1.7}
+.newgot b{color:#ffd257}
+.chars{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:6px}
+.chars button{font:inherit;display:flex;flex-direction:column;align-items:center;gap:3px;width:82px;padding:6px 2px;border-radius:10px;cursor:pointer;color:#f4ead6;font-size:12px;background:#2a1c10;border:1px solid #6e5326}
+.chars button .face{width:46px;height:46px}
+.chars button.on{background:linear-gradient(#8a6a2a,#5a4118);border-color:#ffd257;color:#fff}
+.chars button:disabled{opacity:.4;cursor:default}
+.credit{margin-top:12px;font-size:11px;color:#a8946e;line-height:1.5}
+.backs{display:flex;align-items:center;gap:8px;justify-content:center;margin:6px 0}
+.backs span{font-size:14px;color:#cdb58a}
+.bk{width:26px;height:34px;border-radius:4px;border:2px solid transparent;cursor:pointer;box-shadow:0 1px 3px #000}
+.bk.on{border-color:#ffd257}
+.sw:disabled,.bk:disabled{opacity:.25;cursor:default}
+.rec h3{margin:14px 0 6px;color:var(--gold);font-size:17px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
+.rgrid div{background:rgba(255,255,255,.05);border-radius:8px;padding:6px 8px;font-size:13px;color:#cdb58a}
+.rgrid b{display:block;font-size:20px;color:#fff;font-variant-numeric:tabular-nums}
+.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(108px,1fr));gap:8px}
+.stp{border-radius:10px;padding:8px 6px;text-align:center;font-size:12px;color:#8d7a58;background:rgba(255,255,255,.04);border:1px dashed #5a4528}
+.stp .m{width:46px;height:46px;margin:0 auto 4px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;border:3px solid #5a4528;color:#5a4528;font-family:"Yu Mincho","Hiragino Mincho ProN",serif}
+.stp.got{color:#f4ead6;border:1px solid #8a6a38;background:rgba(192,39,45,.12)}
+.stp.got .m{border-color:#c0272d;color:#c0272d;background:#f6eedd;transform:rotate(-8deg)}
+.stp small{display:block;color:#a8946e;font-size:11px}
+.unl div{display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-bottom:1px dotted rgba(217,180,106,.2);font-size:14px}
+.unl .ok{color:#7fe0a4}.unl .ng{color:#8d7a58}
+#panel .felts .sw{width:24px;height:24px}
+#panel .felts span{white-space:nowrap}
+@media (max-width:640px){.stamps{grid-template-columns:repeat(3,1fr);gap:6px}.stp{padding:6px 3px;font-size:11px}.stp .m{width:38px;height:38px;font-size:18px}.stp small{font-size:10px}.card .por{position:absolute;float:none;right:6px;top:6px;height:96px;margin:0}}
 
 /* ===== 自分の手 ===== */
 #hand{position:absolute;left:24px;top:902px}
@@ -253,6 +297,7 @@ body.compact #pinfo{display:flex}
     <div class="box" id="mscores" style="padding:4px 10px"></div>
     <div class="btns" data-toggles="menu"></div>
     <div class="box felts" data-felts></div>
+    <div class="box backs" data-backs></div>
     <div class="box" id="mlog"></div>
     <button class="pb" data-act="new" style="height:42px">はじめからやり直す</button>
   </div></div>
@@ -273,7 +318,7 @@ const ROUND_NAMES = ['東','南','西'];
 const KANJI = ['一','二','三','四'];
 
 // ---------- 設定 ----------
-const OPT = Object.assign({naki:true, hint:true, fast:false, length:1, sound:true, felt:'wine', level:'normal'},
+const OPT = Object.assign({naki:true, hint:true, fast:false, length:1, sound:true, felt:'wine', level:'normal', me:'zundamon', voice:true, back:'ame'},
   (()=>{ try{ return JSON.parse(localStorage.getItem('kitaJantakuOpt')||'{}'); }catch(e){ return {}; } })());
 function saveOpt(){ try{ localStorage.setItem('kitaJantakuOpt', JSON.stringify(OPT)); }catch(e){} }
 const LEVELS = {easy:'イージー', normal:'ふつう', hard:'ハード'};
@@ -284,24 +329,144 @@ const FELTS = {
   sumi:  ['墨',   '#4f4f57','#313137','#1b1b1f'],
   purple:['江戸紫','#62407e','#3f2756','#251634'],
   brown: ['胡桃', '#7c5a3a','#553c25','#352412'],
+  gold:  ['金屏風','#b08a3a','#7d5f22','#4a3812'],
+  sakura:['夜桜', '#9c4a6e','#6a2e4a','#3a1628'],
 };
 function setFelt(name){
-  if(!FELTS[name]) name='wine';
+  if(!FELTS[name] || !unlocked('felt',name)) name='wine';
   OPT.felt=name; saveOpt();
   const f=FELTS[name], r=document.documentElement.style;
   r.setProperty('--felt1',f[1]); r.setProperty('--felt2',f[2]); r.setProperty('--felt3',f[3]);
   document.querySelectorAll('[data-felts]').forEach(el=>{
     el.innerHTML = '<span>卓の色</span>' + Object.entries(FELTS).map(([k,v])=>
-      `<button class="sw ${k===name?'on':''}" data-felt="${k}" title="${v[0]}" aria-label="${v[0]}" style="background:radial-gradient(circle at 40% 35%,${v[1]},${v[3]})"></button>`).join('');
+      `<button class="sw ${k===name?'on':''}" data-felt="${k}" ${unlocked('felt',k)?'':'disabled'} title="${v[0]}${unlocked('felt',k)?'':'（'+lockText('felt',k)+'）'}" aria-label="${v[0]}" style="background:radial-gradient(circle at 40% 35%,${v[1]},${v[3]})"></button>`).join('');
   });
 }
-const NAMES = ['あなた','キタキツネ','シマエナガ','エゾリス'];
+// 牌の背
+const BACKS = {
+  ame:  ['飴色', '#b06a32','#8a4c1e','#b8733a','#9a5a28','none'],
+  ai:   ['藍',   '#3d63a6','#26427a','#4670b4','#2f508c','hue-rotate(190deg) saturate(.9)'],
+  take: ['若竹', '#4f8a3e','#34612b','#5a974b','#3d6e31','hue-rotate(75deg) saturate(.85)'],
+};
+function setBack(name){
+  if(!BACKS[name] || !unlocked('back',name)) name='ame';
+  OPT.back=name; saveOpt();
+  const b=BACKS[name], r=document.documentElement.style;
+  ['--bk1','--bk2','--bk3','--bk4'].forEach((v,i)=>r.setProperty(v,b[i+1])); r.setProperty('--bkf',b[5]);
+  document.querySelectorAll('[data-backs]').forEach(el=>{
+    el.innerHTML = '<span>牌の背</span>' + Object.entries(BACKS).map(([k,v])=>
+      `<button class="bk ${k===name?'on':''}" data-back="${k}" ${unlocked('back',k)?'':'disabled'} title="${v[0]}${unlocked('back',k)?'':'（'+lockText('back',k)+'）'}" aria-label="${v[0]}" style="background:linear-gradient(${v[3]},${v[2]})"></button>`).join('');
+  });
+}
+
+// ---------- キャラ（VOICEVOX の声＋立ち絵） ----------
+const CHARS = {
+  zundamon:{name:'ずんだもん'}, metan:{name:'四国めたん'}, zunko:{name:'東北ずん子'},
+  kiritan:{name:'東北きりたん'}, itako:{name:'東北イタコ'}, sora:{name:'九州そら'},
+};
+const charImg = (c, happy) => `chars/${c}${happy?'_happy':''}.svg`;
+const faceHtml = c => c ? `<span class="face"><img src="${charImg(c)}" alt="" onerror="this.remove()"></span>` : '';
+let SEATCHAR = [null,null,null,null];
+let NAMES = ['あなた','CPU1','CPU2','CPU3'];
+const VO = {};
+const VOICE_LINES = ['pon','chi','kan','ron','tsumo','riichi','win','top','hello'];
+function voiceAudio(c, line){
+  const src=`voices/${c}/${line}.mp3`;
+  if(!VO[src]){ VO[src]=new Audio(src); VO[src].preload='auto'; }
+  return VO[src];
+}
+function voice(s, line){
+  if(!OPT.voice || AUTO || !SEATCHAR[s]) return;
+  voiceAudio(SEATCHAR[s], line).cloneNode().play().catch(()=>{});
+}
+function pickChars(){
+  if(!CHARS[OPT.me] || !unlocked('char',OPT.me)) OPT.me='zundamon';
+  const pool = Object.keys(CHARS).filter(c=>c!==OPT.me && unlocked('char',c));
+  for(let i=pool.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [pool[i],pool[j]]=[pool[j],pool[i]]; }
+  SEATCHAR = [OPT.me, ...pool.slice(0,3)];
+  NAMES = ['あなた', ...SEATCHAR.slice(1).map(c=>CHARS[c].name)];
+  if(!AUTO) SEATCHAR.forEach(c=>VOICE_LINES.forEach(l=>voiceAudio(c,l)));
+}
+
+// ---------- ご褒美：戦績・スタンプ・解放（この端末の localStorage に保存） ----------
+const REC = Object.assign({games:0, ranks:[0,0,0,0], hands:0, wins:0, tsumo:0, dealins:0, riichi:0, best:0,
+    bestHand:0, bestHandName:'', tops:0, hardTops:0, streak:0, maxStreak:0, stamps:{}},
+  (()=>{ try{ return JSON.parse(localStorage.getItem('kitaJantakuRec')||'{}'); }catch(e){ return {}; } })());
+function saveRec(){ if(AUTO) return; try{ localStorage.setItem('kitaJantakuRec', JSON.stringify(REC)); }catch(e){} }
+const UNLOCKS = [
+  {tops:1,  type:'char', id:'itako',  label:'キャラ「東北イタコ」'},
+  {tops:2,  type:'back', id:'ai',     label:'牌の背「藍」'},
+  {tops:3,  type:'char', id:'sora',   label:'キャラ「九州そら」'},
+  {tops:5,  type:'felt', id:'gold',   label:'卓の色「金屏風」'},
+  {tops:7,  type:'back', id:'take',   label:'牌の背「若竹」'},
+  {tops:10, type:'felt', id:'sakura', label:'卓の色「夜桜」'},
+];
+const unlockOf = (type,id) => UNLOCKS.find(u=>u.type===type && u.id===id);
+const unlocked = (type,id) => { const u=unlockOf(type,id); return !u || REC.tops>=u.tops; };
+const lockText = (type,id) => `トップ${unlockOf(type,id).tops}回で解放`;
+const STAMPS = [
+  ['firstWin','初','はじめての和了','和了する'],
+  ['riichiWin','立','リーチの使い手','立直して和了'],
+  ['ippatsu','一','一発！','一発で和了'],
+  ['tsumo','自','自力でつかむ','ツモで和了'],
+  ['naki','鳴','鳴いて和了','鳴いた手で和了'],
+  ['chiitoi','対','ペア名人','七対子で和了'],
+  ['dora3','ド','ドラ爆弾','ドラ・赤・裏で3翻以上'],
+  ['mangan','満','満貫','満貫以上で和了'],
+  ['haneman','跳','跳満','跳満以上で和了'],
+  ['baiman','倍','倍満','倍満以上で和了'],
+  ['yakuman','役','役満','役満で和了'],
+  ['nagashi','流','流し満貫','流し満貫を達成'],
+  ['doubleRon','双','ダブロン','ダブロンの片方で和了'],
+  ['firstTop','冠','はじめてのトップ','トップで終局'],
+  ['hanchanTop','荘','半荘の主','半荘戦でトップ'],
+  ['hardTop','強','ハード制覇','強さ「ハード」でトップ'],
+  ['top3','連','3連続トップ','3回続けてトップ'],
+  ['noDeal','壁','鉄壁','1回も放銃せずに終局'],
+  ['big50k','万','5万点','50,000点以上で終局'],
+  ['games10','常','常連さん','10回対局する'],
+];
+const TITLES = [[0,'見習い'],[3,'雀士'],[6,'雀豪'],[10,'雀聖'],[15,'雀神'],[20,'北の雀王']];
+const titleOf = n => TITLES.filter(t=>n>=t[0]).pop()[1];
+let NEWGOT = [];
+function stamp(id){
+  if(AUTO || REC.stamps[id]) return;
+  REC.stamps[id] = new Date().toLocaleDateString('ja-JP'); NEWGOT.push(id); saveRec();
+}
+const CREDIT = '音声：' + Object.values(CHARS).map(c=>'VOICEVOX:'+c.name).join('、') +
+  '<br>立ち絵：東北ずん子・ずんだもんプロジェクトのキャラクターのファンアート（このゲーム用に作成）';
+function showRecord(){
+  const el=$('yakuModal'), n=Object.keys(REC.stamps).length, g=REC.games||0;
+  const avg = g ? (REC.ranks.reduce((a,c,i)=>a+c*(i+1),0)/g).toFixed(2) : '—';
+  const pct = (a,b) => b ? (a/b*100).toFixed(1)+'%' : '—';
+  el.innerHTML = `<div class="ycard rec"><div class="yhead"><h2>記録</h2><span>称号「${titleOf(n)}」・スタンプ ${n}/${STAMPS.length}</span><button class="pb" id="yClose">閉じる</button></div>
+    <h3>戦績（この端末に保存）</h3>
+    <div class="rgrid">
+      <div>対局数<b>${g}</b></div><div>平均順位<b>${avg}</b></div>
+      <div>1位／2位<b>${REC.ranks[0]}／${REC.ranks[1]}</b></div><div>3位／4位<b>${REC.ranks[2]}／${REC.ranks[3]}</b></div>
+      <div>和了率<b>${pct(REC.wins,REC.hands)}</b></div><div>放銃率<b>${pct(REC.dealins,REC.hands)}</b></div>
+      <div>立直率<b>${pct(REC.riichi,REC.hands)}</b></div><div>和了のうちツモ<b>${pct(REC.tsumo,REC.wins)}</b></div>
+      <div>最高得点<b>${REC.best?REC.best.toLocaleString():'—'}</b></div><div>最大の和了<b>${REC.bestHand?REC.bestHand.toLocaleString():'—'}</b>${REC.bestHandName}</div>
+      <div>最多連続トップ<b>${REC.maxStreak}</b></div><div>ハードでトップ<b>${REC.hardTops}</b></div>
+    </div>
+    <h3>スタンプ帳</h3>
+    <div class="stamps">${STAMPS.map(([id,m,t,d])=>REC.stamps[id]
+      ? `<div class="stp got"><div class="m">${m}</div>${t}<small>${REC.stamps[id]}</small></div>`
+      : `<div class="stp"><div class="m">？</div>${t}<small>${d}</small></div>`).join('')}</div>
+    <h3>トップで解放（いまトップ ${REC.tops}回）</h3>
+    <div class="unl">${UNLOCKS.map(u=>`<div><span>${u.label}</span><span class="${REC.tops>=u.tops?'ok':'ng'}">${REC.tops>=u.tops?'解放済み':'トップ'+u.tops+'回'}</span></div>`).join('')}</div>
+    <div class="credit">${CREDIT}</div></div>`;
+  el.classList.add('show');
+  $('yClose').onclick = () => el.classList.remove('show');
+  el.onclick = e => { if(e.target===el) el.classList.remove('show'); };
+}
+
 const AUTO = /auto/.test(location.search);   // テスト用：自分の席もCPUが打つ
 const isHuman = s => s===0 && !AUTO;
 // テスト用：?levels=hard,normal,easy,normal で席ごとの強さを変える
 const AUTO_LEVELS = (new URLSearchParams(location.search).get('levels')||'').split(',').filter(Boolean);
 const lvOf = s => AUTO_LEVELS.length===4 ? AUTO_LEVELS[s] : OPT.level;
-const STATS = {seat:[0,1,2,3].map(()=>({win:0,dealin:0,riichi:0,pts:0,rank:0})), hands:0, wins:0, tsumo:0, ron:0, exhaust:0, abort:0, games:0, yaku:{}, errors:[]};
+const STATS = {dbl:0, nagashi:0, seat:[0,1,2,3].map(()=>({win:0,dealin:0,riichi:0,pts:0,rank:0})), hands:0, wins:0, tsumo:0, ron:0, exhaust:0, abort:0, games:0, yaku:{}, errors:[]};
 
 
 // ---------- 効果音（Web Audio で合成。音声ファイルは使わない） ----------
@@ -410,7 +575,7 @@ function showYaku(){
     <div class="ycols">${YAKU_LIST.map(([g,list])=>`<section><h3>${g}</h3><table>${list.map(([n,a,b,d])=>
       `<tr><th>${n}</th><td class="hn">${a}<span>／</span>${b}</td><td class="ds">${d}</td></tr>`).join('')}</table></section>`).join('')}
     <section class="note"><h3>ドラ（役ではない）</h3><p>ドラ・赤ドラ（赤五萬・赤五筒・赤五索）・裏ドラ（立直のみ）・カンドラは1枚1翻。役が1つ以上あるときだけ数える。<br>
-      13翻以上は数え役満。役満どうしは重ねて数える。人和・流し満貫はこのゲームでは採用していない。</p></section></div></div>`;
+      13翻以上は数え役満。役満どうしは重ねて数える。人和は採用していない。<br><b>流し満貫</b>：流局したとき、自分の捨て牌がすべて1・9・字牌で、1枚も鳴かれていなければ満貫（ツモと同じ払い方。本場は付かず、聴牌料は払わない）。<br><b>ダブロン</b>：2人が同時にロンしたら両方和了。本場と供託は放銃者から近い人がもらう。3人同時なら三家和で流局。</p></section></div></div>`;
   el.classList.add('show');
   $('yClose').onclick = () => el.classList.remove('show');
   el.onclick = e => { if(e.target===el) el.classList.remove('show'); };
@@ -423,8 +588,9 @@ let riichiMode = false;
 let handToken = 0;
 
 function newGame(length){
+  pickChars(); NEWGOT = [];
   G = {length, scores:[25000,25000,25000,25000], round:0, honba:0, kyotaku:0,
-       startSeat: Math.floor(Math.random()*4), log:[], over:false};
+       startSeat: Math.floor(Math.random()*4), log:[], over:false, dealtIn:false};
   $('mode').textContent = length===1 ? '東風戦' : '半荘戦';
   gameLoop();
 }
@@ -539,9 +705,11 @@ async function playHand(token){
     await sleep(speed(220));
     const resp = await collectResponses(cur, tile);
     if(token!==handToken) return {type:'cancel'};
-    if(resp.ron!=null) return {type:'ron', seat:resp.ron, from:cur, winId:tile};
+    if(resp.abort) return {type:'abort', reason:resp.abort};
+    if(resp.ron) return {type:'ron', seats:resp.ron, seat:resp.ron[0], from:cur, winId:tile};
     if(act.riichi){
       G.riichi[cur]=true; G.scores[cur]-=1000; G.kyotaku++; G.ippatsu[cur]=true;
+      if(cur===0 && !AUTO) REC.riichi++;
       render();
       if(G.riichi.every(x=>x)) return {type:'abort', reason:'四家立直'};
     }
@@ -732,19 +900,24 @@ async function doSelfKan(s, act){
 }
 
 async function chankanCheck(s, id){
+  const seats=[]; let human=null;
   for(let i=1;i<4;i++){
     const o=(s+i)%4;
     const cr = canRon(o, id, {chankan:true});
     if(!cr) continue;
     if(!cr.r || cr.furiten){ G.tempFuriten[o]=true; if(G.riichi[o]) G.riichiFuriten[o]=true; continue; }
-    if(isHuman(o)){
-      sfx('alert');
-      const a = await waitHuman('call', {ron:cr.r, pon:null, kan:null, chi:[], tile:id});
-      if(a.type==='ron') return {type:'ron', seat:0, from:s, winId:id, chankan:true};
-      G.tempFuriten[0]=true; if(G.riichi[0]) G.riichiFuriten[0]=true;
-    } else return {type:'ron', seat:o, from:s, winId:id, chankan:true};
+    if(isHuman(o)) human=cr; else seats.push(o);
   }
-  return null;
+  if(human){
+    sfx('alert');
+    const a = await waitHuman('call', {ron:human.r, pon:null, kan:null, chi:[], tile:id});
+    if(a.type==='ron') seats.push(0);
+    else { G.tempFuriten[0]=true; if(G.riichi[0]) G.riichiFuriten[0]=true; }
+  }
+  if(!seats.length) return null;
+  seats.sort((a,b)=>((a-s+4)%4)-((b-s+4)%4));
+  if(seats.length>=3) return {type:'abort', reason:'三家和'};
+  return {type:'ron', seats, seat:seats[0], from:s, winId:id, chankan:true};
 }
 
 // ---------- 他家の捨て牌への反応 ----------
@@ -759,8 +932,8 @@ async function collectResponses(from, tile){
     if(!cr.r || cr.furiten){ G.tempFuriten[o]=true; if(G.riichi[o]) G.riichiFuriten[o]=true; continue; }
     ronable.push({seat:o, r:cr.r});
   }
-  // 人より上手の CPU がロンするならそれで終わり（頭ハネ）
-  for(const x of ronable){ if(!isHuman(x.seat)) return {ron:x.seat}; else break; }
+  // CPU は和了れるなら必ずロンする。2人まではダブロン、3人は三家和で流局
+  const cpuRonSeats = ronable.filter(x=>!isHuman(x.seat)).map(x=>x.seat);
   // 鳴きの候補
   const calls = [];
   for(let i=1;i<4;i++){
@@ -783,19 +956,19 @@ async function collectResponses(from, tile){
     if(c.pon||c.kan||c.chi.length) calls.push(c);
   }
   const humanRon = ronable.find(x=>isHuman(x.seat));
-  const humanCall = calls.find(c=>isHuman(c.seat));
+  const humanCall = cpuRonSeats.length ? null : calls.find(c=>isHuman(c.seat));
   let humanAns = null;
   if(humanRon || (humanCall && OPT.naki)){
     const opt = {ron: humanRon?humanRon.r:null, pon:null, kan:null, chi:[], tile};
     if(humanCall && OPT.naki){ opt.pon=humanCall.pon; opt.kan=humanCall.kan; opt.chi=humanCall.chi; }
     sfx('alert');
     humanAns = await waitHuman('call', opt);
-    if(humanAns.type==='ron') return {ron:0};
-    if(humanRon){ G.tempFuriten[0]=true; if(G.riichi[0]) G.riichiFuriten[0]=true; }
+    if(humanRon && humanAns.type!=='ron'){ G.tempFuriten[0]=true; if(G.riichi[0]) G.riichiFuriten[0]=true; }
   }
-  // 人より下手の CPU のロン
-  const cpuRon = ronable.find(x=>!isHuman(x.seat));
-  if(cpuRon) return {ron:cpuRon.seat};
+  const ronSeats = cpuRonSeats.concat(humanAns && humanAns.type==='ron' ? [0] : [])
+    .sort((a,b)=>((a-from+4)%4)-((b-from+4)%4));
+  if(ronSeats.length>=3) return {abort:'三家和'};
+  if(ronSeats.length) return {ron:ronSeats};
   // ポン・カンは チーより優先
   const cpuCalls = calls.filter(c=>!isHuman(c.seat)).map(c=>({c, d:aiCall(c, tile, from)})).filter(x=>x.d);
   const hc = humanAns && humanAns.type!=='skip' ? {...humanAns, seat:0} : null;
@@ -937,54 +1110,45 @@ async function settle(res){
   let html='', renchan=false;
   for(let s=0;s<4;s++) G.reveal[s]=true;
   pending=null; render();
+  let onShow = null;
   if(res.type==='tsumo' || res.type==='ron'){
-    const s=res.seat, tsumo=res.type==='tsumo';
-    const ctx = tsumo
-      ? winContext(s, res.winId, true, {haitei:G.live.length===0&&!res.rinshan, rinshan:res.rinshan,
-          tenhou:G.firstGo&&s===d&&G.disc[s].length===0, chiihou:G.firstGo&&s!==d&&G.disc[s].length===0})
-      : winContext(s, res.winId, false, {houtei:G.live.length===0&&!res.chankan, chankan:!!res.chankan});
-    const r = scoreWin(ctx);
-    STATS.wins++; STATS[tsumo?'tsumo':'ron']++; STATS.seat[s].win++; if(!tsumo) STATS.seat[res.from].dealin++; for(const y of r.yaku) STATS.yaku[y.name]=(STATS.yaku[y.name]||0)+1;
-    shout(s, tsumo?'ツモ':'ロン');
-    log(`${NAMES[s]}：${tsumo?'ツモ':'ロン'}${tsumo?'':'（放銃 '+NAMES[res.from]+'）'}`);
-    const isD = s===d, pay = payment(r.base, isD, tsumo);
-    let gain=0;
-    if(tsumo){
-      for(let o=0;o<4;o++){ if(o===s) continue;
-        const p = (isD ? pay.all : (o===d ? pay.dealer : pay.other)) + G.honba*100;
-        G.scores[o]-=p; gain+=p; }
-    } else { const p = pay.total + G.honba*300; G.scores[res.from]-=p; gain+=p; }
-    gain += G.kyotaku*1000; G.kyotaku=0;
-    G.scores[s]+=gain;
-    renchan = isD;
+    const seats = res.seats || [res.seat];
+    if(seats.length>1){ STATS.dbl++; }
+    for(const w of seats) shout(w, res.type==='tsumo'?'ツモ':'ロン');
     await sleep(speed(1100));
-    const conc = sortIds(ctx.concealed.filter(id=>id!==res.winId));
-    const ptsText = tsumo ? (isD ? `${pay.all}点オール` : `${pay.other}・${pay.dealer}点`) : `${pay.total}点`;
-    html = `<div class="card"><h2>${tsumo?'ツモ':'ロン'}</h2>
-      <div class="who">${NAMES[s]}${isD?'（親）':''}${tsumo?'':' ← '+NAMES[res.from]}</div>
-      <div class="wh">${conc.map(id=>img(id)).join('')}<span class="gap"></span>${img(res.winId)}
-        ${G.melds[s].map(m=>'<span class="gap"></span>'+m.tiles.map((id,i)=>img(m.type==='ankan'&&(i===0||i===3)?null:id)).join('')).join('')}</div>
-      <div class="lbl">ドラ表示牌 ${G.doraInd.map(mini).join('')}${(ctx.riichi||ctx.doubleRiichi)?'　裏ドラ表示牌 '+G.uraInd.map(mini).join(''):''}</div>
-      <div class="yk">${r.yaku.map(y=>`<span>${y.name}</span><span class="h">${y.yakuman?'役満':y.han+'翻'}</span>`).join('')}</div>
-      <div class="tot">${r.yakuman?'':`${r.fu}符 ${r.han}翻　`}${r.limit?r.limit+'　':''}${ptsText}</div>
-      ${deltaHtml(before)}
-      <button class="go" id="next">次へ</button></div>`;
+    const parts = seats.map((w,i)=>winOne(res, w, i, seats.length, d));
+    renchan = seats.includes(d);
+    for(let i=0;i<parts.length-1;i++) await showModal(parts[i].html, parts[i].onShow);
+    html = parts[parts.length-1].html; onShow = parts[parts.length-1].onShow;
   } else if(res.type==='exhaust'){
     STATS.exhaust++;
     const ten = [0,1,2,3].map(s=>shanten(counts(G.hands[s]), G.melds[s].length)===0);
     const n = ten.filter(x=>x).length;
-    if(n>0 && n<4){ for(let s=0;s<4;s++) G.scores[s] += ten[s] ? 3000/n : -3000/(4-n); }
+    // 流し満貫：捨て牌がすべて么九牌で、1枚も鳴かれていない
+    const nagashi = [0,1,2,3].filter(s=>G.disc[s].length>0 && G.disc[s].every(x=>isYaochu(x.id>>2) && !x.called));
+    if(nagashi.length){
+      STATS.nagashi++;
+      for(const w of nagashi){
+        const pay = payment(2000, w===d, true);
+        for(let o=0;o<4;o++){ if(o===w) continue; const p = w===d ? pay.all : (o===d ? pay.dealer : pay.other); G.scores[o]-=p; G.scores[w]+=p; }
+        shout(w, '流し満貫'); log(`${NAMES[w]}：流し満貫`);
+        if(w===0) stamp('nagashi');
+      }
+    } else if(n>0 && n<4){ for(let s=0;s<4;s++) G.scores[s] += ten[s] ? 3000/n : -3000/(4-n); }
     renchan = ten[d];
     G.honba++;
+    if(!AUTO) REC.hands++;
     log('流局'); sfx('ryukyoku');
-    await sleep(speed(800));
-    html = `<div class="card"><h2>流局</h2>
+    await sleep(speed(nagashi.length?1300:800));
+    if(nagashi.length) onShow = ()=>voice(nagashi[0],'win');
+    html = `<div class="card">${nagashi.length?`<img class="por" src="${charImg(SEATCHAR[nagashi[0]])}" alt="" onerror="this.remove()"><h2>流し満貫</h2><div class="who">${nagashi.map(w=>NAMES[w]+(w===d?'（親）':'')).join('・')}　満貫（${nagashi.includes(d)?'4000点オール':'2000・4000点'}）</div>`:'<h2>流局</h2>'}
       <div class="tenpai">${[0,1,2,3].map(s=>`<div class="r"><span class="nm">${NAMES[s]}</span><b style="width:70px;color:${ten[s]?'#7fe0a4':'#999'}">${ten[s]?'聴牌':'不聴'}</b>
         ${ten[s]?'待ち '+waits(counts(G.hands[s]),G.melds[s].length).map(k=>kimg(k).replace('class="t"','class="t" style="width:28px;height:38px;display:inline"')).join(''):''}</div>`).join('')}</div>
       ${deltaHtml(before)}<button class="go" id="next">次へ</button></div>`;
   } else if(res.type==='abort'){
     STATS.abort++; STATS.yaku['途中:'+res.reason]=(STATS.yaku['途中:'+res.reason]||0)+1;
     renchan = true; G.honba++;
+    if(!AUTO) REC.hands++;
     log('途中流局：'+res.reason);
     shout(res.seat ?? 0, '流局');
     await sleep(speed(800));
@@ -1004,7 +1168,64 @@ async function settle(res){
     G.round++;
     if(G.round>=total) G.over=true;
   }
-  await showModal(html);
+  saveRec();
+  await showModal(html, onShow);
+}
+
+// 1人ぶんの和了の精算（ダブロンは放銃者に近い順。本場と供託は最初の人だけ）
+function winOne(res, s, i, n, d){
+  const before = G.scores.slice(), tsumo = res.type==='tsumo';
+  const ctx = tsumo
+    ? winContext(s, res.winId, true, {haitei:G.live.length===0&&!res.rinshan, rinshan:res.rinshan,
+        tenhou:G.firstGo&&s===d&&G.disc[s].length===0, chiihou:G.firstGo&&s!==d&&G.disc[s].length===0})
+    : winContext(s, res.winId, false, {houtei:G.live.length===0&&!res.chankan, chankan:!!res.chankan});
+  const r = scoreWin(ctx);
+  STATS.wins++; STATS[tsumo?'tsumo':'ron']++; STATS.seat[s].win++; if(!tsumo) STATS.seat[res.from].dealin++; for(const y of r.yaku) STATS.yaku[y.name]=(STATS.yaku[y.name]||0)+1;
+  log(`${NAMES[s]}：${tsumo?'ツモ':'ロン'}${tsumo?'':'（放銃 '+NAMES[res.from]+'）'}`);
+  const isD = s===d, pay = payment(r.base, isD, tsumo), hb = i===0 ? G.honba : 0;
+  let gain=0;
+  if(tsumo){
+    for(let o=0;o<4;o++){ if(o===s) continue;
+      const p = (isD ? pay.all : (o===d ? pay.dealer : pay.other)) + hb*100;
+      G.scores[o]-=p; gain+=p; }
+  } else { const p = pay.total + hb*300; G.scores[res.from]-=p; gain+=p; }
+  if(i===0){ gain += G.kyotaku*1000; G.kyotaku=0; }
+  G.scores[s]+=gain;
+  // 記録とスタンプ（自分）
+  if(!AUTO){
+    if(i===0) REC.hands++;
+    if(!tsumo && res.from===0 && i===0){ REC.dealins++; G.dealtIn=true; }
+    if(s===0){
+      const names = r.yaku.map(y=>y.name);
+      REC.wins++; if(tsumo) REC.tsumo++;
+      if(gain>REC.bestHand){ REC.bestHand=gain; REC.bestHandName=(r.limit||r.han+'翻')+'（'+names.filter(x=>!/ドラ/.test(x)).slice(0,2).join('・')+'）'; }
+      stamp('firstWin');
+      if(names.includes('立直')||names.includes('ダブル立直')) stamp('riichiWin');
+      if(names.includes('一発')) stamp('ippatsu');
+      if(tsumo) stamp('tsumo');
+      if(!isMenzen(0)) stamp('naki');
+      if(names.includes('七対子')) stamp('chiitoi');
+      if(r.yaku.filter(y=>/ドラ/.test(y.name)).reduce((a,y)=>a+y.han,0)>=3) stamp('dora3');
+      if(r.base>=2000) stamp('mangan');
+      if(r.base>=3000) stamp('haneman');
+      if(r.base>=4000) stamp('baiman');
+      if(r.yakuman || r.base>=8000) stamp('yakuman');
+      if(n>1) stamp('doubleRon');
+    }
+  }
+  const conc = sortIds(ctx.concealed.filter(id=>id!==res.winId));
+  const ptsText = tsumo ? (isD ? `${pay.all}点オール` : `${pay.other}・${pay.dealer}点`) : `${pay.total}点`;
+  const title = n>1 ? `ダブロン ${i+1}/${n}` : (tsumo?'ツモ':'ロン');
+  const html = `<div class="card"><img class="por" src="${charImg(SEATCHAR[s])}" alt="" onerror="this.remove()"><h2>${title}</h2>
+    <div class="who">${NAMES[s]}${isD?'（親）':''}${tsumo?'':' ← '+NAMES[res.from]}</div>
+    <div class="wh">${conc.map(id=>img(id)).join('')}<span class="gap"></span>${img(res.winId)}
+      ${G.melds[s].map(m=>'<span class="gap"></span>'+m.tiles.map((id,j)=>img(m.type==='ankan'&&(j===0||j===3)?null:id)).join('')).join('')}</div>
+    <div class="lbl">ドラ表示牌 ${G.doraInd.map(mini).join('')}${(ctx.riichi||ctx.doubleRiichi)?'　裏ドラ表示牌 '+G.uraInd.map(mini).join(''):''}</div>
+    <div class="yk">${r.yaku.map(y=>`<span>${y.name}</span><span class="h">${y.yakuman?'役満':y.han+'翻'}</span>`).join('')}</div>
+    <div class="tot">${r.yakuman?'':`${r.fu}符 ${r.han}翻　`}${r.limit?r.limit+'　':''}${ptsText}</div>
+    ${deltaHtml(before)}
+    <button class="go" id="next">次へ</button></div>`;
+  return {html, onShow:()=>voice(s,'win')};
 }
 
 function deltaHtml(before){
@@ -1012,8 +1233,9 @@ function deltaHtml(before){
     return `<div>${WINDS[seatWind(s)]} ${NAMES[s]}<b>${G.scores[s].toLocaleString()}</b><span class="${dv>0?'plus':dv<0?'minus':''}">${dv>0?'+':''}${dv?dv.toLocaleString():'±0'}</span></div>`; }).join('')}</div>`;
 }
 
-function showModal(html){
+function showModal(html, onShow){
   if(AUTO) return Promise.resolve();
+  if(onShow) onShow();
   return new Promise(resolve=>{
     const m=$('modal'); m.innerHTML=html; m.classList.add('show');
     const b=$('next'); if(b) b.onclick=()=>{ m.classList.remove('show'); m.innerHTML=''; resolve(); };
@@ -1025,12 +1247,31 @@ function showFinal(){
   // 供託はトップへ
   const order=[0,1,2,3].sort((a,b)=>G.scores[b]-G.scores[a] || ((a-G.startSeat+4)%4)-((b-G.startSeat+4)%4));
   G.scores[order[0]] += G.kyotaku*1000; G.kyotaku=0;
-  const html=`<div class="card"><h2>終局</h2>
-    <div class="rank">${order.map((s,i)=>`<b>${i+1}位</b><span>${NAMES[s]}</span><b style="text-align:right">${G.scores[s].toLocaleString()}</b>`).join('')}</div>
-    <div class="who">${order[0]===0?'おめでとうございます！トップです':'あなたは '+(order.indexOf(0)+1)+'位でした'}</div>
-    <button class="go" id="again">もう一回</button></div>`;
+  // 記録・スタンプ・解放
+  const myRank = order.indexOf(0), top = myRank===0;
+  const unlockedBefore = UNLOCKS.filter(u=>REC.tops>=u.tops).length;
+  REC.games++; REC.ranks[myRank]++; REC.best=Math.max(REC.best, G.scores[0]);
+  if(top){ REC.tops++; REC.streak++; REC.maxStreak=Math.max(REC.maxStreak,REC.streak); if(OPT.level==='hard') REC.hardTops++; }
+  else REC.streak=0;
+  if(top){ stamp('firstTop'); if(G.length===2) stamp('hanchanTop'); if(OPT.level==='hard') stamp('hardTop'); if(REC.streak>=3) stamp('top3'); }
+  if(!G.dealtIn) stamp('noDeal');
+  if(G.scores[0]>=50000) stamp('big50k');
+  if(REC.games>=10) stamp('games10');
+  saveRec();
+  const newUnl = UNLOCKS.filter(u=>REC.tops>=u.tops).slice(unlockedBefore);
+  const got = NEWGOT.length || newUnl.length ? `<div class="newgot">${NEWGOT.length?'<b>新しいスタンプ</b>　'+NEWGOT.map(id=>STAMPS.find(x=>x[0]===id)[2]).join('、')+'<br>':''}${newUnl.length?'<b>解放</b>　'+newUnl.map(u=>u.label).join('、')+'（スタート画面で選べます）':''}</div>` : '';
+  NEWGOT = [];
+  const who = order[0];
+  const html=`<div class="card"><h2>${top?'トップ！':'終局'}</h2>
+    <div class="fin"><img class="big" src="${charImg(SEATCHAR[who], true)}" alt="" onerror="this.remove()">
+    <div class="rt"><div class="rank">${order.map((s,i)=>`<b>${i+1}位</b><span>${NAMES[s]}</span><b style="text-align:right">${G.scores[s].toLocaleString()}</b>`).join('')}</div>
+    <div class="who">${top?CHARS[SEATCHAR[0]].name+'「おめでとう！」':'あなたは '+(myRank+1)+'位でした'}</div></div></div>
+    ${got}
+    <div style="display:flex;gap:10px;justify-content:center;margin-top:12px"><button class="go" id="again">もう一回</button><button class="go" id="recBtn" style="background:linear-gradient(#4a3420,#2a1c10)">記録を見る</button></div></div>`;
   const m=$('modal'); m.innerHTML=html; m.classList.add('show');
+  if(top) voice(0,'top');
   $('again').onclick=()=>{ m.classList.remove('show'); showStart(); };
+  $('recBtn').onclick=()=>showRecord();
 }
 
 function showStart(){
@@ -1041,14 +1282,21 @@ function showStart(){
     <div class="opt" id="oLv">${Object.entries(LEVELS).map(([k,v])=>`<button data-v="${k}" class="${OPT.level===k?'on':''}">${v}</button>`).join('')}</div>
     <div class="lbl">CPU の打つ速さ</div>
     <div class="opt" id="oSp"><button data-v="0" class="${!OPT.fast?'on':''}">ふつう</button><button data-v="1" class="${OPT.fast?'on':''}">はやい</button></div>
+    <div class="lbl">あなたの相棒（あなたの発声と、トップのときのお祝い）</div>
+    <div class="chars" id="oMe">${Object.entries(CHARS).map(([k,c])=>`<button data-v="${k}" class="${OPT.me===k?'on':''}" ${unlocked('char',k)?'':'disabled'} title="${unlocked('char',k)?c.name:lockText('char',k)}">${faceHtml(k)}${unlocked('char',k)?c.name:'🔒'+lockText('char',k).replace('で解放','')}</button>`).join('')}</div>
+    <div class="who" style="font-size:13px;margin:0 0 4px">対戦相手はほかのキャラから3人。鳴き・リーチ・和了のときに声が出ます</div>
     <div class="felts" data-felts style="justify-content:center"></div>
-    <button class="go" id="start">対局開始</button></div>`;
+    <div class="backs" data-backs></div>
+    <div style="display:flex;gap:10px;justify-content:center;align-items:center"><button class="go" id="start">対局開始</button><button class="pb" id="recOpen" style="height:46px;padding:0 16px">記録・スタンプ</button></div>
+    <div class="credit">${CREDIT}</div></div>`;
   const m=$('modal'); m.innerHTML=html; m.classList.add('show');
-  setFelt(OPT.felt);
+  setFelt(OPT.felt); setBack(OPT.back);
+  m.querySelectorAll('#oMe button').forEach(b=>b.onclick=()=>{OPT.me=b.dataset.v; saveOpt(); showStart(); if(OPT.voice){ voiceAudio(OPT.me,'hello').cloneNode().play().catch(()=>{}); }});
+  $('recOpen').onclick=()=>showRecord();
   m.querySelectorAll('#oLen button').forEach(b=>b.onclick=()=>{OPT.length=+b.dataset.v; showStart();});
   m.querySelectorAll('#oLv button').forEach(b=>b.onclick=()=>{OPT.level=b.dataset.v; updateButtons(); showStart();});
   m.querySelectorAll('#oSp button').forEach(b=>b.onclick=()=>{OPT.fast=b.dataset.v==='1'; updateButtons(); showStart();});
-  $('start').onclick=()=>{ audioCtx(); sfx('click'); m.classList.remove('show'); newGame(OPT.length); };
+  $('start').onclick=()=>{ audioCtx(); sfx('click'); m.classList.remove('show'); newGame(OPT.length); voice(0,'hello'); };
 }
 
 // ---------- 描画 ----------
@@ -1230,13 +1478,21 @@ function renderPanel(){
   $('mDora').innerHTML = G.doraInd.map(id=>`<img src="tiles/${tileFile(id)}.svg">`).join('');
   const d=dealerSeat();
   $('pscores').innerHTML = $('scores').innerHTML = [0,1,2,3].map(s=>`<div class="sr ${s===0?'me':''}"><span class="wind ${s===d?'oya':''}">${WINDS[seatWind(s)]}</span>
-    <span class="nm">${NAMES[s]}${G.riichi[s]?'<span class="tag">リーチ</span>':''}</span><span class="pt2">${G.scores[s].toLocaleString()}</span></div>`).join('');
+    <span class="nm">${faceHtml(SEATCHAR[s])}<span class="tx">${NAMES[s]}</span>${G.riichi[s]?'<span class="tag">リーチ</span>':''}</span><span class="pt2">${G.scores[s].toLocaleString()}</span></div>`).join('');
 }
 function renderLog(){ $('log').innerHTML = G.log.slice().reverse().map(t=>`<div>${t}</div>`).join(''); }
 
 const SHOUT_POS = [[450,700],[700,450],[450,200],[200,450]];
+const CUTIN_POS = [[450,640],[690,450],[450,260],[210,450]];
 function shout(s, text){
-  sfx({'ポン':'call','チー':'call','カン':'kan','リーチ':'riichi','ロン':s===0?'win':'lose','ツモ':s===0?'win':'lose'}[text] || 'ryukyoku');
+  sfx({'ポン':'call','チー':'call','カン':'kan','リーチ':'riichi','ロン':s===0?'win':'lose','ツモ':s===0?'win':'lose','流し満貫':'win'}[text] || 'ryukyoku');
+  const line = {'ポン':'pon','チー':'chi','カン':'kan','リーチ':'riichi','ロン':'ron','ツモ':'tsumo'}[text];
+  if(line) voice(s, line);
+  if(!AUTO && SEATCHAR[s] && ['リーチ','ロン','ツモ','流し満貫'].includes(text)){
+    const c=document.createElement('img'); c.className='cutin'; c.src=charImg(SEATCHAR[s]); c.alt=''; c.onerror=()=>c.remove();
+    c.style.left=CUTIN_POS[s][0]+'px'; c.style.top=CUTIN_POS[s][1]+'px';
+    $('shouts').prepend(c); setTimeout(()=>c.remove(),1500);
+  }
   const e=document.createElement('div'); e.className='shout'; e.textContent=text;
   e.style.left=SHOUT_POS[s][0]+'px'; e.style.top=SHOUT_POS[s][1]+'px';
   $('shouts').appendChild(e); setTimeout(()=>e.remove(),1200);
@@ -1248,12 +1504,15 @@ function updateButtons(){
     ['hint', `ヒント：${OPT.hint?'表示':'非表示'}`, '切った後の待ち', false],
     ['speed', `速さ：${OPT.fast?'はやい':'ふつう'}`, 'CPUの打牌', OPT.fast],
     ['level', `強さ：${LEVELS[OPT.level]}`, 'CPUの強さ', OPT.level!=='normal'],
-    ['sound', `効果音：${OPT.sound?'あり':'なし'}`, '牌の音・発声', !OPT.sound],
+    ['sound', `効果音：${OPT.sound?'あり':'なし'}`, '牌の音', !OPT.sound],
+    ['voice', `声：${OPT.voice?'あり':'なし'}`, 'キャラの発声', !OPT.voice],
     ['yaku', '役一覧', '翻数と条件', false],
+    ['rec', '記録', 'スタンプ・戦績', false],
   ];
+  const by = k => T.find(x=>x[0]===k);
   document.querySelectorAll('[data-toggles]').forEach(el=>{
     const list = el.dataset.toggles==='desk' ? [['tsumogiri','ツモ切り','卓を右クリックでも',false], ...T]
-      : el.dataset.toggles==='mini' ? [['tsumogiri','ツモ切り','',false], T[0], T[5]] : T;
+      : el.dataset.toggles==='mini' ? [['tsumogiri','ツモ切り','',false], by('naki'), by('yaku')] : T;
     el.innerHTML = list.map(([a,t,sub,on])=>`<button class="pb ${on?'on':''}" data-act="${a}">${t}<small>${sub}</small></button>`).join('');
   });
   saveOpt();
@@ -1265,11 +1524,15 @@ function tsumogiri(){
 document.addEventListener('click', e=>{
   const f = e.target.closest('[data-felt]');
   if(f){ setFelt(f.dataset.felt); sfx('click'); return; }
+  const bk = e.target.closest('[data-back]');
+  if(bk){ setBack(bk.dataset.back); sfx('click'); return; }
   const b = e.target.closest('[data-act]'); if(!b) return;
   const a = b.dataset.act;
   if(a==='tsumogiri') tsumogiri();
   else if(a==='sound'){ OPT.sound=!OPT.sound; updateButtons(); sfx('click'); }
   else if(a==='yaku') showYaku();
+  else if(a==='rec') showRecord();
+  else if(a==='voice'){ OPT.voice=!OPT.voice; updateButtons(); }
   else if(a==='naki'){ OPT.naki=!OPT.naki; updateButtons(); }
   else if(a==='hint'){ OPT.hint=!OPT.hint; updateButtons(); if(G&&G.hands) renderHint(); }
   else if(a==='speed'){ OPT.fast=!OPT.fast; updateButtons(); }
@@ -1351,7 +1614,7 @@ addEventListener('resize',fit); fit();
 (async()=>{
   const files=[...Array(34).keys()].map(kindFile).concat(['0m','0p','0s','back']);
   await Promise.all(files.map(f=>{ const i=new Image(); i.src=`tiles/${f}.svg`; return i.decode().catch(()=>{}); }));
-  updateButtons(); setFelt(OPT.felt);
+  updateButtons(); setFelt(OPT.felt); setBack(OPT.back);
   if(AUTO){ addEventListener('error',e=>STATS.errors.push(String(e.message))); addEventListener('unhandledrejection',e=>STATS.errors.push(String(e.reason&&e.reason.stack||e.reason))); newGame(2); }
   else showStart();
 })();
